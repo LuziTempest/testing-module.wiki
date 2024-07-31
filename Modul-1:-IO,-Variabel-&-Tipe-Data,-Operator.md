@@ -33,7 +33,7 @@
 
 # Input dan Output Dasar
 
-Program yang kita buat dapat dijadikan program yang interaktif. Kita dapat menginstruksikannya untuk menerima input (dari keyboard) lalu menampilkan hasil output (pada konsol layar). Fungsi-fungsi yang berkaitan dengan input/output ada di dalam library `<iostream>` (input output stream).
+Program yang kita buat dapat dijadikan program yang interaktif. Kita dapat menginstruksikannya untuk menerima input (dari keyboard) lalu menampilkan hasil output (pada konsol layar). Fungsi-fungsi yang berkaitan dengan input/output ada di dalam library `<bits/stdc++.h>`.
 
 ## Output Dasar
 
@@ -42,7 +42,7 @@ Program yang kita buat dapat dijadikan program yang interaktif. Kita dapat mengi
 Untuk mencetak output pada konsol, fungsi yang digunakan adalah fungsi `cout`. Seperti yang sudah kita ketahui sebelumnya, fungsi `cout` dapat menerima string sebagai argumen.
 
 ```cpp
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
   
 int main()   
@@ -73,7 +73,7 @@ Aku adalah new-line
 Memisahkan dua statement `cout` pada baris berbeda bukan berarti mencetak pada baris berbeda juga.
 
 ```c
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
   
 int main()   
@@ -104,7 +104,7 @@ cout << var1 << var2 << var3 << dst...
 Misalnya saja, kita mempunyai dua variabel bertipe int dan char yakni `a = 2` dan `b = ‘X’`. Kita hendak mencetak nilai dari a dan b dipisahkan oleh spasi, maka programnya seperti:   
 
 ```cpp
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
   
 int main()   
@@ -143,7 +143,7 @@ Contoh:
 Program di bawah menerima input berupa bilangan bulat yang disimpan pada variabel n, kemudian mencetak nilai variabel n dengan format _“n mempunyai nilai = n”_.
 
 ```c
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
   
 int main()   
