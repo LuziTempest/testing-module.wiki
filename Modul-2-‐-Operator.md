@@ -147,7 +147,7 @@ d = ((b != b) || (b > c)) && (c == a);   // 1 (TRUE)
 
 **Operator Bitwise**, seperti namanya digunakan untuk melakukan operasi pada dua operan dalam skala biner (bilangan basis 2). Sebelum mempelajari lebih lanjut cara kerja operasi bitwise, sebaiknya kamu harus paham terlebih dahulu mengenai bilangan dalam basis biner.
 
-Terdapat 6 jenis operator bitwise, yakni **AND**, **OR**, **XOR**, **COMPELEMENT**, **SHIFT LEFT**, dan **SHIFT RIGHT**. Untuk lebih memahami perbedaan cara kerja operator bitwise, perhatikan tabel berikut.
+Terdapat 6 jenis operator bitwise, yakni **AND**, **OR**, **XOR**, **COMPLEMENT**, **SHIFT LEFT**, dan **SHIFT RIGHT**. Untuk lebih memahami perbedaan cara kerja operator bitwise, perhatikan tabel berikut.
 
 | Operator                | Simbol | Keterangan                                                                                                                             |
 | ----------------------- | :----: | -------------------------------------------------------------------------------------------------------------------------------------- |
