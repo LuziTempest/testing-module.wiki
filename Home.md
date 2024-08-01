@@ -37,14 +37,14 @@ Modul ini disusun oleh Tim Scientific Committee Schematics National Programming 
 * Fungsi Rekursif
 
 
-### Modul 6: Matematika dan Teori Bilangan
+### Modul 6 - Matematika dan Teori Bilangan
 _TBA_
 
-### Modul 7: Struktur Data
+### Modul 7 - Struktur Data
 _TBA_
 
-### Modul 8: Teori Graf Dasar
+### Modul 8 - Teori Graf Dasar
 _TBA_
 
-### Modul 9: Paradigma Penyelesaian Masalah
+### Modul 9 - Paradigma Penyelesaian Masalah
 _TBA_
