@@ -1,10 +1,8 @@
-**[Home](https://github.com/schematics-npc-2024/road-to-npc/wiki)**
+**[Home](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki)**
 
 **Modul Pembelajaran**
-- **[Modul 1: I/O, Variabel & Tipe Data, Operator](https://github.com/schematics-npc-2024/road-to-npc/wiki/Modul-1:-IO,-Variabel-&-Tipe-Data,-Operator)**
-- **[Modul 2: Percabangan dan Perlulangan](https://github.com/schematics-npc-2024/road-to-npc/wiki/Modul-2:-Percabangan-dan-Perlulangan)**
-- **[Modul 3: Fungsi dan Rekursi](https://github.com/schematics-npc-2024/road-to-npc/wiki/Modul-3:-Fungsi-dan-Rekursi)**
-- **Modul 4: Matematika dan Teori Bilangan**
-- **Modul 5: Struktur Data**
-- **Modul 6: Teori Graf Dasar**
-- **Modul 7: Paradigma Penyelesaian Masalah**
+- **[Modul 1 - IO, Variable & Tipe Data](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-1-%E2%80%90-IO,-Variable-&-Tipe-Data.md)**
+- **[Modul 2 - Operator](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-2-%E2%80%90-Operator.md)**
+- **[Modul 3 - Percabangan](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-3-%E2%80%90-Percabangan.md)**
+- **[Modul 4 - Perulangan & Array](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-4-%E2%80%90-Perulangan-&-Array.md)**
+- **[Modul 5 - Fungsi & Rekursi](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-5-%E2%80%90-Fungsi-&-Rekursi.md)**
