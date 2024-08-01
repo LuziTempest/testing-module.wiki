@@ -37,7 +37,7 @@ Modul ini disusun oleh Tim Scientific Committee Schematics National Programming 
 * Fungsi Rekursif
 
 
-### Modul 6 - Matematika dan Teori Bilangan
+### Modul 6 - Matematika & Teori Bilangan
 _TBA_
 
 ### Modul 7 - Struktur Data
