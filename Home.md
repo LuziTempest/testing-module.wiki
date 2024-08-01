@@ -4,34 +4,47 @@ Modul ini disusun oleh Tim Scientific Committee Schematics National Programming 
 
 ## Daftar Modul dan Materi
 
-### Modul 1: I/O, Variabel & Tipe Data, Operator
-- Input dan Output Dasar
-- Variabel
-- Konstanta dan Literal
-- Tipe Data Dasar
-- Operator
+### Modul 1 - IO, Variable & Tipe Data
+* Variabel
+* Konstanta dan Literal
+* Tipe Data Dasar
 
-### Modul 2: Percabangan dan Perlulangan
-- Control Flow
-- Percabangan
-- Perulangan
-- Break dan Continue
-- Infinite Loop
-- Array
-- String
+### Modul 2 - Operator
+* Operator Assignment
+* Operator Aritmatika
+* Operator Increment dan Decrement
+* Operator Relasional
+* Operator Logika
+* Operator Gabungan
+* Operator Bitwise
 
-### Modul 3: Fungsi dan Rekursi
-- Fungsi
-- Fungsi Rekursif
+### Modul 3 - Percabangan
+* If
+* If-Else
+* If-Else if
+* Switch-Case
+* Operator Kondisional
 
-### Modul 4: Matematika dan Teori Bilangan
+### Modul 4 - Perulangan & Array
+* Perulangan
+* Break dan Continue
+* Infinite Loop
+* Array
+* String
+
+### Modul 5 - Fungsi & Rekursi
+* Fungsi
+* Fungsi Rekursif
+
+
+### Modul 6: Matematika dan Teori Bilangan
 _TBA_
 
-### Modul 5: Struktur Data
+### Modul 7: Struktur Data
 _TBA_
 
-### Modul 6: Teori Graf Dasar
+### Modul 8: Teori Graf Dasar
 _TBA_
 
-### Modul 7: Paradigma Penyelesaian Masalah
+### Modul 9: Paradigma Penyelesaian Masalah
 _TBA_
