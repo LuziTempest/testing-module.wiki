@@ -287,7 +287,7 @@ Literal karakter dituliskan dengan mengapitnya menggunakan tanda petik. Misalnya
 
 ### String
 
-String adalah kumpulan dari satu karakter atau lebih. Literal string diapit oleh tanda kutip. Misalnya, `“Hello, world.”`. Representasi string dalam bahasa C++ menggunakan array bertipe `char`. Kita akan mempelajarinya di bagian selanjutnya.
+String adalah kumpulan dari satu karakter atau lebih. Literal string diapit oleh tanda kutip. Misalnya, `“Hello, world.”`. Representasi string dalam bahasa C++ dapat menggunakan cara tradisional berupa array bertipe `char`, maupun menggunakan `string` dari Standard Library. Kita akan mempelajarinya di modul selanjutnya.
 
 ## Mendefinisikan Konstanta
 
@@ -353,7 +353,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <th rowspan="2" align="center">Tipe Data</th>
             <th rowspan="2" align="center">Memori (Byte)</th>
             <th colspan="3" align="center">Jangkauan Nilai</th>
-            <th rowspan="2" align="center">Format Specifier</th>
         </tr>
         <tr>
             <th align="center">Min</th>
@@ -368,7 +367,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <td align="center">-2<sup>15</sup></td>
             <td align="center">s.d</td>
             <td align="center">2<sup>15</sup> - 1</td>
-            <td align="center">%hi</td>
         </tr>
         <tr>
             <td>unsigned short</td>
@@ -376,7 +374,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <td align="center">0</td>
             <td align="center">s.d</td>
             <td align="center">2<sup>16</sup> - 1</td>
-            <td align="center">%hu</td>
         </tr>
         <tr>
             <td>int</td>
@@ -384,7 +381,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <td align="center">-2<sup>31</sup></td>
             <td align="center">s.d</td>
             <td align="center">2<sup>31</sup> - 1</td>
-            <td align="center">%d</td>
         </tr>
         <tr>
             <td>unsigned int</td>
@@ -392,7 +388,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <td align="center">0</td>
             <td align="center">s.d</td>
             <td align="center">2<sup>32</sup> - 1</td>
-            <td align="center">%u</td>
         </tr>
         <tr>
             <td>long</td>
@@ -400,7 +395,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <td align="center">-2<sup>31</sup></td>
             <td align="center">s.d</td>
             <td align="center">2<sup>31</sup> - 1</td>
-            <td align="center">%ld</td>
         </tr>
         <tr>
             <td>unsigned long</td>
@@ -408,7 +402,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <td align="center">0</td>
             <td align="center">s.d</td>
             <td align="center">2<sup>32</sup> - 1</td>
-            <td align="center">%lu</td>
         </tr>
         <tr>
             <td>long long</td>
@@ -416,7 +409,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <td align="center">-2<sup>63</sup></td>
             <td align="center">s.d</td>
             <td align="center">2<sup>63</sup> - 1</td>
-            <td align="center">%lld</td>
         </tr>
         <tr>
             <td>unisgned long long</td>
@@ -424,7 +416,6 @@ Bilangan Bulat adalah bilangan yang tidak mempunyai nilai pecahan (real). Tipe d
             <td align="center">0</td>
             <td align="center">s.d</td>
             <td align="center">2<sup>64</sup> - 1</td>
-            <td align="center">%llu</td>
         </tr>
     </tbody>
 </table>
@@ -443,7 +434,6 @@ Bilangan Real atau floating-point adalah bilangan yang mempunyai nilai pecahan (
             <th align="center">Tipe Data</th>
             <th align="center">Memori (Byte)</th>
             <th align="center">Jangkauan Nilai</th>
-            <th align="center">Format Specifier</th>
         </tr>
     </thead>
     <tbody>
@@ -451,13 +441,11 @@ Bilangan Real atau floating-point adalah bilangan yang mempunyai nilai pecahan (
             <td>float</td>
             <td align="center">4</td>
             <td align="center">&plusmn;3.4 x 10<sup>&plusmn;38</sup> (estimasi)</td>
-            <td align="center">%f</td>
         </tr>
         <tr>
             <td>double</td>
             <td align="center">8</td>
             <td align="center">&plusmn;1.7 x 10<sup>&plusmn;308</sup> (estimasi)</td>
-            <td align="center">%lf</td>
         </tr>
     </tbody>
 </table>
@@ -474,7 +462,6 @@ Karakter dalam bahasa C++ sebenarnya adalah bilangan bulat. Setiap karakter memp
             <th align="center">Tipe Data</th>
             <th align="center">Memori (Byte)</th>
             <th align="center">Jangkauan Nilai</th>
-            <th align="center">Format Specifier</th>
         </tr>
     </thead>
     <tbody>
@@ -482,13 +469,11 @@ Karakter dalam bahasa C++ sebenarnya adalah bilangan bulat. Setiap karakter memp
             <td>char</td>
             <td align="center">1</td>
             <td align="center">-2<sup>7</sup> s.d 2<sup>7</sup> - 1</td>
-            <td align="center">%c</td>
         </tr>
         <tr>
             <td>unsigned char</td>
             <td align="center">1</td>
             <td align="center">0 s.d 2<sup>8</sup> - 1</td>
-            <td align="center">%c</td>
         </tr>
     </tbody>
 </table>
