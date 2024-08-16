@@ -59,7 +59,7 @@ Uji keprimaan merupakan aktivitas untuk mengecek apakah bilangan bulat _N_ adala
 
 2. Memanfaatkan observasi sehingga mengecek dengan iterasi hingga $\sqrt{_N}$
 
-   Terdapat cara yang lebih efektif ketimbang cara dengan kompleksitas _0(N)_ diatas, yakni dengan memanfaatkan observasi bahwa jika _N_ = a $\times$ b, dan a $\leq$ b, maka a $\leq$ $\sqrt{_N}$ dan b $\geq$ $\sqrt{_N}$. Dengan memanfaatkan observasi ini, hanya diperlukan pemeriksaan hingga $\sqrt{_N}$ sehingga kompleksitas waktunya adalah _O($\sqrt{_N}$)_.
+   Terdapat cara yang lebih efektif ketimbang cara dengan kompleksitas _0(N)_ diatas, yakni dengan memanfaatkan observasi bahwa jika _N_ = a $\times$ b, dan a $\leq$ b, maka a $\leq$ $\sqrt{_N}$ dan b $\geq$ $\sqrt{_N}$. Dengan memanfaatkan observasi ini, hanya diperlukan pemeriksaan hingga $\sqrt{_N}$ sehingga kompleksitas waktunya adalah _O($`\sqrt{_N}`$)_.
 
    ```cpp
     bool isPrimeSqrt(int n){
@@ -76,6 +76,7 @@ Uji keprimaan merupakan aktivitas untuk mengecek apakah bilangan bulat _N_ adala
         return true;
     }
    ```
+   
 
 ### Pembangkitan Bilangan Prima
 
@@ -101,7 +102,13 @@ int main(){
 	simplePrimeGeneration(15);
 }
 ```
-Pada contoh kode yang diberikan, digunakan fungsi `isPrimeSqrt` yang telah dibuat sebelumnya untuk keperluan uji keprimaan. Dilakukan iterasi pada setiap angka dari 2 hingga ke-_N_, dan apabila pada angka ke-_i_ memenuhi syarat sebagai bilangan prima, akan di-_printout_ sebagai hasil dari bilangan prima. Pada contoh yang diberikan, _N_ bernilai 15, yang artinya adalah mencari seluruh bilangan prima hingga _N_ (_include_). Dengan menggunakan cara iterasi, didapatkan kompleksitas program adalah _O(N $\sqrt{N}$)_.
+
+ Output
+
+   ```
+    2 3 5 7 11 13
+   ```
+Pada contoh kode yang diberikan, digunakan fungsi `isPrimeSqrt` yang telah dibuat sebelumnya untuk keperluan uji keprimaan. Dilakukan iterasi pada setiap angka dari 2 hingga ke-_N_, dan apabila pada angka ke-_i_ memenuhi syarat sebagai bilangan prima, akan di-_printout_ sebagai hasil dari bilangan prima. Pada contoh yang diberikan, _N_ bernilai 15, yang artinya adalah mencari seluruh bilangan prima hingga _N_ (_include_). Dengan menggunakan cara iterasi, didapatkan kompleksitas program adalah _O(N $`\sqrt{N}`$)_.
 
 #### Sieve Of Eratosthenes
 
@@ -147,15 +154,16 @@ int main(){
 	SieveOfEratosthenes(n);
 	return 0;
 }
-
------------------------------------
-
-Output : 2 3 5 7 11 13 17 19 23 29 
-
 ```
 
+ Output
+
+   ```
+    2 3 5 7 11 13 17 19 23 29 
+   ```
+
 Untuk kompleksitas waktu, perhitungan matematis membuktikan bahwa solusi bekerja dalam O(N $\log{ (\log{N}) } $).
-       
+              
 ## FPB
 FPB(Faktor Persekutuan Terbesar dari dua bilangan bulat adalah bilangan bulat terbesar yang sama-sama membagi habis kedua bilangan bulat tersebut.
 Sintaks yang digunakan dalam mencari FPB adalah sebagai berikut.
