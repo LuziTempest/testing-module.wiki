@@ -33,8 +33,8 @@ int kpk(int a, int b)
 {
     int terbesar = max(a, b);
     int terkecil = min(a, b);
-    for (int i = greater; ; i += greater) {
-        if (i % smallest  == 0)
+    for (int i = terbesar; ; i += terbesar) {
+        if (i % terkecil  == 0)
             return i;
     }
 }
