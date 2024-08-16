@@ -13,11 +13,12 @@ long long fpb(long long int a, long long int b)
   return fpb(b, a % b);
 }
 
-int main(){
-int a = 15, b = 20;
-cout <<"FPB dari " << a << " dan "
-         << b << " adalah " << fpb(a, b); 
-return 0;
+int main()
+{
+    int a = 15, b = 20;
+    cout << "FPB dari " << a << " dan " 
+         << b << " adalah " << fpb(a, b);
+    return 0;
 }
 ```
 
