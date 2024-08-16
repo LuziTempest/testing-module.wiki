@@ -34,11 +34,11 @@ Uji keprimaan merupakan aktivitas untuk mengecek apakah bilangan bulat _N_ adala
 
    ```cpp
    bool isPrimeNaive(int n){
-       if(n<=1){
+       if(n <= 1){
            return false;
        }
-       for(int i=2; i<n;i++){
-           if(n%i==0){
+       for(int i = 2; i < n; i++){
+           if(n % i == 0){
                return false;
            }
        }
@@ -50,8 +50,103 @@ Uji keprimaan merupakan aktivitas untuk mengecek apakah bilangan bulat _N_ adala
 
 2. Memanfaatkan observasi sehingga mengecek dengan iterasi hingga $\sqrt{_N}$
 
-   Terdapat cara yang lebih efektif ketimbang cara dengan kompleksitas _0(N)_ diatas, yakni dengan memanfaatkan observasi bahwa jika _N_ = a $\times$ b, dan a $\leq$ b, maka a $\leq$ $\sqrt{_N}$ dan b $\geq$ $\sqrt{_N}$. Dengan memanfaatkan observasi ini, hanya diperlukan pemeriksaan hingga $\sqrt{_N}$ sehingga kompleksitas waktunya adalah _O($\sqrt{_N}$)_
+   Terdapat cara yang lebih efektif ketimbang cara dengan kompleksitas _0(N)_ diatas, yakni dengan memanfaatkan observasi bahwa jika _N_ = a $\times$ b, dan a $\leq$ b, maka a $\leq$ $\sqrt{_N}$ dan b $\geq$ $\sqrt{_N}$. Dengan memanfaatkan observasi ini, hanya diperlukan pemeriksaan hingga $\sqrt{_N}$ sehingga kompleksitas waktunya adalah _O($\sqrt{_N}$)_.
 
+   ```cpp
+    bool isPrimeSqrt(int n){
+        if(n <= 1){
+            return false;
+        }
+        int i = 2;
+        while(i*i <= n){
+            if(n % i == 0){
+                return false;
+            }
+            i++;
+        }
+        return true;
+    }
+   ```
+
+### Pembangkitan Bilangan Prima
+
+Pembangkitan Bilangan Prima adalah aktivitas untuk mendapatkan bilangan prima. Beberapa cara dapat dilakukan untuk mendapatkan (_generate_) bilangan prima yang tidak lebih daripada _N_, yakni dengan cara iterasi dan _Sieve of Eratosthenes_.
+
+#### Iterasi
+
+Pembangkitan bilangan prima menggunakan iterasi merupakan cara yang paling sederhana untuk diterapkan. Pada dasarnya untuk melakukan pembangkitan bilangan prima dengan cara ini diperlukan dua tahapan pentingan yakni iterasi itu sendiri dan uji keprimaan seperti yang telah dijelaskan sebelumnya. 
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+void simplePrimeGeneration(int n){
+	for (int i = 2; i <= n; i++){
+		if(isPrimeSqrt(i)){
+			cout << i << " ";
+		}
+	}
+}
+
+int main(){
+	simplePrimeGeneration(15);
+}
+```
+Pada contoh kode yang diberikan, digunakan fungsi `isPrimeSqrt` yang telah dibuat sebelumnya untuk keperluan uji keprimaan. Dilakukan iterasi pada setiap angka dari 2 hingga ke-_N_, dan apabila pada angka ke-_i_ memenuhi syarat sebagai bilangan prima, akan di-_printout_ sebagai hasil dari bilangan prima. Pada contoh yang diberikan, _N_ bernilai 15, yang artinya adalah mencari seluruh bilangan prima hingga _N_ (_include_). Dengan menggunakan cara iterasi, didapatkan kompleksitas program adalah _O(N $\sqrt{N}$)_.
+
+#### Sieve Of Eratosthenes
+
+Sieve of Eratosthenes merupakan salah satu algoritma pembangkitan bilangan prima yang lebih cepat dibandingkan menggunakan iterasi. **Ide utama dari algoritma ini adalah mengeliminasi bilangan-bilangan dari calon bilangan prima, yaitu bilangan komposit.**
+
+Diketahui bilangan komposit _c_ dapat dinyatakan sebagai _c_ = _p_ $\times$ _q_ dengan _p_ merupakan bilangan prima. Bilangan komposit diperoleh dari kelipatan _q_ bilangan prima, dan bilangan ini akan dieliminasi.
+
+Misal: Diketahui 13 adalah bilangan prima, maka 26, 39, 52, dst... akan dieliminasi dari calon bilangan prima.
+
+Sehingga secara lengkap prosedur dari Algoritma _Sieve of Eratosthenes_ adalah sebagai berikut:
+
+1. Seluruh bilangan bulat positif dari 2 hingga _N_ belum dieliminasi
+2. Iterasi dari 2 hingga _N_
+
+    a. Jika bilangan ini belum dieliminasi, artinya bilangan ini merupakan bilangan prima
+
+    b. Lakukan iterasi untuk mengeliminasi kelipatan bilangan tersebut
+
+
+Berikut ini merupakan contoh kode Algoritma _Sieve of Eratosthenes_
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+void SieveOfEratosthenes(int n){
+	bool prime[n + 1];
+	memset(prime, true, sizeof(prime));
+
+	for (int p = 2; p * p <= n; p++) {
+		if (prime[p] == true) {
+			for (int i = p * p; i <= n; i += p)
+				prime[i] = false;
+		}
+	}
+
+	for (int p = 2; p <= n; p++)
+		if (prime[p])
+			cout << p << " ";
+}
+
+int main(){
+	int n = 30;
+	SieveOfEratosthenes(n);
+	return 0;
+}
+
+-----------------------------------
+
+Output : 2 3 5 7 11 13 17 19 23 29 
+
+```
+
+Untuk kompleksitas waktu, perhitungan matematis membuktikan bahwa solusi bekerja dalam O(N $\log{ (\log{N}) } $).
+       
 ## FPB
 FPB(Faktor Persekutuan Terbesar dari dua bilangan bulat adalah bilangan bulat terbesar yang sama-sama membagi habis kedua bilangan bulat tersebut.
 Sintaks yang digunakan dalam mencari FPB adalah sebagai berikut.
