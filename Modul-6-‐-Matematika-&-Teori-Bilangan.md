@@ -10,13 +10,12 @@ long long fpb(long long int a, long long int b)
 {
   if (b == 0)
     return a;
-  return gcd(b, a % b);
+  return fpb(b, a % b);
 }
 
 int main(){
-int a = 15;
-int b = 20;
-cout <<"FPB" << a << " dan "
+int a = 15, b = 20;
+cout <<"FPB dari " << a << " dan "
          << b << " adalah " << fpb(a, b); 
 return 0;
 }
@@ -25,6 +24,27 @@ return 0;
 ## KPK
 KPK(Kelipatan Persekutuan Terkecil adalah bilangan bulat terkecil yang dapat dibagi habis oleh dua atau lebih bilangan bulat. Dalam kata lain, KPK adalah kelipatan terkecil yang dapat dibagi oleh semua bilangan yang diberikan.
 Sintaks yang digunakan dalam mencari KPK adalah sebagai berikut.
-`
+```
+#include <bits/stdc++.h>
 
-`
+using namespace std;
+
+int kpk(int a, int b)
+{
+    int terbesar = max(a, b);
+    int terkecil = min(a, b);
+    for (int i = greater; ; i += greater) {
+        if (i % smallest  == 0)
+            return i;
+    }
+}
+
+int main()
+{
+    int a = 10, b = 5;
+    cout << "KPK dari " << a << " dan " 
+         << b << " adalah " << kpk(a, b);
+    return 0;
+}
+
+```
