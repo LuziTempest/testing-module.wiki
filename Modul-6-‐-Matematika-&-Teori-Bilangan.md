@@ -1,3 +1,14 @@
+## Daftar Isi
+- [Aritmatika Modular](#aritmatika-modular)
+- [Bilangan Prima](#bilangan-prima)
+    - [Definisi Bilangan Prima](#definisi-bilangan-prima)
+    - [Uji Keprimaan](#uji-keprimaan-primality-testing)
+    - [Pembangkitan Bilangan Prima](#pembangkitan-bilangan-prima)
+        - [Iterasi](#iterasi)
+        - [_Sieve of Eratosthenes_](#sieve-of-eratosthenes)
+- [FPB](#FPB)
+- [KPK](#KPK)
+
 ## Aritmatika Modular
 
 Modulo (% atau _mod_) merupakan operator matematika untuk mendapatkan sisa bagi suatu bilangan terhadap suatu bilangan lainnya. Operasi a _mod_ m biasa dibaca "a modulo m" yang menghasilkan sisa bagi hasil a terhadap m. Sebagai contoh:
