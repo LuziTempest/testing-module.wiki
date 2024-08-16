@@ -1,5 +1,3 @@
-# Matematika dan Teori Bilangan
-
 ## Aritmatika Modular
 
 Modulo (% atau _mod_) merupakan operator matematika untuk mendapatkan sisa bagi suatu bilangan terhadap suatu bilangan lainnya. Operasi a _mod_ m biasa dibaca "a modulo m" yang menghasilkan sisa bagi hasil a terhadap m. Sebagai contoh:
