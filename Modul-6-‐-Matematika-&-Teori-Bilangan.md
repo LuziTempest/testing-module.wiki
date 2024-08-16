@@ -21,6 +21,11 @@ return 0;
 }
 ```
 
+Output
+```
+FPB dari 15 dan 20 adalah 5
+```
+
 ## KPK
 KPK(Kelipatan Persekutuan Terkecil adalah bilangan bulat terkecil yang dapat dibagi habis oleh dua atau lebih bilangan bulat. Dalam kata lain, KPK adalah kelipatan terkecil yang dapat dibagi oleh semua bilangan yang diberikan.
 Sintaks yang digunakan dalam mencari KPK adalah sebagai berikut.
@@ -41,10 +46,15 @@ int kpk(int a, int b)
 
 int main()
 {
-    int a = 10, b = 5;
+    int a = 15, b = 20;
     cout << "KPK dari " << a << " dan " 
          << b << " adalah " << kpk(a, b);
     return 0;
 }
 
+```
+
+Output
+```
+KPK dari 15 dan 20 adalah 60
 ```
