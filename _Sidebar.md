@@ -7,6 +7,6 @@
 - **[Modul 4 - Perulangan & Array](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-4-%E2%80%90-Perulangan-&-Array)**
 - **[Modul 5 - Fungsi & Rekursi](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-5-%E2%80%90-Fungsi-&-Rekursi)**
 - **[Modul 6 - Matematika & Teori Bilangan](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-6-%E2%80%90-Matematika-&-Teori-Bilangan)**
-- **[Modul 7 - Struktur Data](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki#modul-7---struktur-data)**
+- **[Modul 7 - Struktur Data](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/modul-7---struktur-data)**
 - **Modul 8 - Teori Graf Dasar**
 - **Modul 9 - Paradigma Penyelesaian Masalah**
