@@ -38,7 +38,10 @@ Modul ini disusun oleh Tim Scientific Committee Schematics National Programming 
 
 
 ### [Modul 6 - Matematika & Teori Bilangan](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-6-%E2%80%90-Matematika-&-Teori-Bilangan)
-_TBA_
+* Aritmatika Modular
+* Bilangan Prima
+* FPB
+* KPK
 
 ### Modul 7 - Struktur Data
 _TBA_
