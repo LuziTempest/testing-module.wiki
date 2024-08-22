@@ -109,16 +109,12 @@ Secara garis besar, _array_ terbagi menjadi dua jenis yakni:
 
   Apabila kita memiliki _array_ seperti contoh diatas, berarti kaitan indeks - value dari array tersebut adalah:
 
-  <center>
-
   | Indeks | Value |
   | :----: | :---: |
   |   0    |  10   |
   |   1    |   8   |
   |   2    |   7   |
   |   3    |   2   |
-
-  </center>
 
   Maka untuk mendapatkan nilai 7 pada _array_ diatas dapat dilakukan dengan cara:
 
@@ -160,12 +156,12 @@ Nilai elemen pada indeks ke 2 setelah diubah: 9
 
 _Stack_ adalah struktur data yang menyimpan data sesuai dengan namanya yakni tumpukan. Informasi terbaru akan disimpan ke posisi paling atas tumpukan. Informasi atau data yang dapat diakses atau dihapus adalah data yang berada pada posisi paling atas tumpukan. Maka daripada itu, _stack_ memiliki konsep yang disebut dengan **_LIFO_** atau **_Last In First Out_** 
 
-<center>
+<div align="center">
 
 ![image](https://github.com/user-attachments/assets/72415be2-ae6f-48fe-8b59-e7e6ecda4f8c)
 
 <em>Ilustrasi Struktur Data Stack</em>
-</center>
+</div>
 
 ### Deklarasi dan Inisialiasi _Stack_
 
