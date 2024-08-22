@@ -8,6 +8,9 @@
   - [Assign Nilai ke dalam Array](#assign-nilai-ke-dalam-array)
 - [Vector](#vector)
 - [Stack](#stack)
+  - [Deklarasi dan Inisialiasi _Stack_](#deklarasi-dan-inisialiasi-stack)
+  - [Operasi pada _Stack_](#operasi-pada-stack)
+  - [Aplikasi _Stack_](#aplikasi-stack)
 - [Queue](#queue)
 - [Heap](#heap)
 - [Set](#set)
@@ -15,7 +18,7 @@
 
 ## Pengantar Struktur Data
 
-Struktur data merupakan tata cara untuk merepresentasikan dan menyimpan data, sehingga memungkinkan dilakukan operasi terhadap data tersebut dengan efisien. Struktur data merupakan hal yang sangat umum dan wajib untuk dikuasai mengingat banyak sekali kasus dalam kehidupan nyata dapat diselesaikan dengan menggunakan pendekatan struktur data. Sebagai contoh, ketika sedang memesan sebuah makanan di restoran, kita perlu mengantri jika terdapat beberapa orang sebelumnya yang telah terlebih dahulu daatang. Kasus ini merupakan salah satu contoh penerapan data _Queue_ atau **Antrian**. Pendekatan ini dipilih karena suatu alasan, yakni pelanggan yang pertama datang adalah yang pertama juga untuk dilayani atau dikenal dengan konsep _First Come First Serve_.
+Struktur data merupakan tata cara untuk merepresentasikan dan menyimpan data, sehingga memungkinkan dilakukan operasi terhadap data tersebut dengan efisien. Struktur data merupakan hal yang sangat umum dan wajib untuk dikuasai mengingat banyak sekali kasus dalam kehidupan nyata dapat diselesaikan dengan menggunakan pendekatan struktur data. Sebagai contoh, ketika sedang memesan sebuah makanan di restoran, kita perlu mengantri jika terdapat beberapa orang sebelumnya yang telah terlebih dahulu datang. Kasus ini merupakan salah satu contoh penerapan data _Queue_ atau **Antrian**. Pendekatan ini dipilih karena suatu alasan, yakni pelanggan yang pertama datang adalah yang pertama juga untuk dilayani atau dikenal dengan konsep _First Come First Serve_.
 
 Struktur data memiliki banyak sekali jenis, mulai dari yang sederhana hingga yang sangat kompleks. Pada modul ini, dijelaskan beberapa contoh struktur data sederhana beserta konsepnya, antara lain _array_, _vector_, _stack_, _queue_, _heap_, _set_, dan _map_. Masing-masing struktur data akan dijelaskan lebih rinci pada sub bab berikut.
 
@@ -106,12 +109,16 @@ Secara garis besar, _array_ terbagi menjadi dua jenis yakni:
 
   Apabila kita memiliki _array_ seperti contoh diatas, berarti kaitan indeks - value dari array tersebut adalah:
 
+  <center>
+
   | Indeks | Value |
   | :----: | :---: |
   |   0    |  10   |
   |   1    |   8   |
   |   2    |   7   |
   |   3    |   2   |
+
+  </center>
 
   Maka untuk mendapatkan nilai 7 pada _array_ diatas dapat dilakukan dengan cara:
 
@@ -151,6 +158,181 @@ Nilai elemen pada indeks ke 2 setelah diubah: 9
 
 ## Stack
 
+_Stack_ adalah struktur data yang menyimpan data sesuai dengan namanya yakni tumpukan. Informasi terbaru akan disimpan ke posisi paling atas tumpukan. Informasi atau data yang dapat diakses atau dihapus adalah data yang berada pada posisi paling atas tumpukan. Maka daripada itu, _stack_ memiliki konsep yang disebut dengan **_LIFO_** atau **_Last In First Out_** 
+
+<center>
+
+![image](https://github.com/user-attachments/assets/72415be2-ae6f-48fe-8b59-e7e6ecda4f8c)
+
+<em>Ilustrasi Struktur Data Stack</em>
+</center>
+
+### Deklarasi dan Inisialiasi _Stack_
+
+Untuk melakukan deklarasi dan inisialisasi _Stack_ di C++ cukup mudah dengan memanfaatkan _standard library_ yang ada.
+
+```
+  stack<data_types> stack_name
+```
+
+Setelah diinisialisasi, stack akan kosong sebelum dilakukan operasi untuk menambah dan menghapus data kedalam stack.
+
+### Operasi pada _Stack_
+
+Selain mengetahui konsep kerja dari _stack_ dan mengetahui cara inisialisasi _stack_, selanjutnya yang tidak kalah penting adalah bagaimana mengoperasikan data yang disimpan kedalam _stack_. Terdapat beberapa fungsi yang berasosiasi dengan _stack_ untuk mengoperasikan data, antara lain:
+
+- _Push_
+
+_Push_ merupakan operasi yang digunakan untuk memasukkan atau menambahkan elemen baru ke posisi paling atas _stack_. _Push_ membutuhkan satu argumen yangmana merupakan elemen yang akan ditambahkan ke dalam _stack_ dan elemen yang ditambahkan harus memiliki tipe data yang sesuai dengan deklarasi _stack_.
+
+```cpp
+#include <iostream>
+#include <stack>
+using namespace std;
+
+int main() {
+	stack<int> s;	// []
+	s.push(1);		// [1]
+	s.push(2);		// [1, 2]
+	s.push(3);		// [1, 2, 3]
+}
+```
+
+- _Pop_
+
+_Pop_ merupakan operasi yang digunakan untuk menghapus elemen baru dari posisi paling atas _stack_. 
+
+```cpp
+#include <iostream>
+#include <stack>
+using namespace std;
+
+int main() {
+	stack<int> s;	// []
+	s.push(1);		// [1]
+	s.push(2);		// [1, 2]
+	s.push(3);		// [1, 2, 3]
+	s.pop();		// [1, 2]
+	s.pop();		// [1]
+	s.pop();		// []
+}
+```
+
+- _Top_
+
+_Top_ merupakan fungsi yang digunakan untuk mendapatkan elemen yang berada di posisi paling atas _stack_. 
+
+```cpp
+#include <iostream>
+#include <stack>
+using namespace std;
+
+int main() {
+	stack<int> s;
+	s.push(1);	
+	s.push(2);	
+	s.push(3);		
+	cout << s.top()
+}
+```
+
+Output:
+
+```
+3
+```
+
+Output yang didapat adalah 3 karena 3 merupakan elemen terakhir yang ditambahkan sehingga berada di posisi paling atas _stack_. Kita tidak dapat menggunakan fungsi _top_ apabila kondisi _stack_ kosong, hal ini akan menyebabkan _runtime error_.
+
+- _size_
+
+_Size_ merupakan fungsi yang digunakan untuk mendapatkan ukuran dari _stack_. Fungsi ini akan mengembalikan `int` yang merupakan jumlah elemen yang berada di dalam _stack_.
+
+```cpp
+#include <iostream>
+#include <stack>
+using namespace std;
+
+int main() {
+	stack<int> s;	
+	s.push(1);		
+	s.push(2);		
+	s.push(3);		
+	cout << s.size();
+}
+```
+
+Output:
+
+```
+3
+```
+
+- _empty_
+
+_empty_ adalah fungsi yang digunakan untuk mengecek apakah suatu _stack_ kosong atau tidak. Fungsi ini akan mengembalikan `boolean`, **true** jika _stack_ kosong atau tidak memiliki elemen, **false** jika sebaliknya.
+
+```cpp
+#include <iostream>
+#include <stack>
+using namespace std;
+
+int main() {
+	stack<int> s1, s2;
+	s1.push(1);		
+	s1.push(2);	
+	cout << "isEmpty Stack 1 : " << s1.empty() << endl;
+	cout << "isEmpty Stack 2 : " << s2.empty() << endl;
+}
+```
+
+Output: 
+```
+isEmpty Stack 1 : 0
+isEmpty Stack 2 : 1
+```
+
+### Aplikasi _Stack_
+- Fungsi rekursif
+
+  Eksekusi fungsi rekursif dapat dilakukan menggunakan _stack_. Pemanggilan fungsi rekursif yang menambah kedalaman berarti melakukan _push_ pada _stack_ eksekusi fungsi. Fungsi yang akan dieksekusi adalah fungsi yang berada di posisi paling atas _stack_. Ketika fungsi paling atas selesai dieksekusi, dilakukan _pop_ dan eksekusi dilanjutkan ke fungsi yang ada di tumpukan paling atas selanjutnya. Fungsi akan benar-benar selesai jika _stack_ sudah kosong dan tidak ada lagi fungsi yang dieksekusi.  Apabila terjadi pemanggilan fungsi rekursif yang terlalu dalam, hal ini dapat menimbulkan masalah yang kerap kali dikenal sebagai **_stack overflow_**.
+
+
+- Notasi _postfix_
+
+  _Stack_ dapat digunakan untuk kalkulator ekspresi matematika, khususnya dalam notasi _postfix_. Notasi _postfix_ adalah notasi penulisan ekspresi matematika dengan urutan _operand_, _operand_, _operator_. Notasi ini digunakan oleh komputer karena komputer tidak dapat membedakan operator dan tanda kurung dengan mudah, sehingga akan sulit untuk dilakukan prioritas perhitungan. Dengan notasi ini komputer akan sangat mudah memproses ekspresi dari kiri ke kanan, meski ekspresi dinyatakan tanpa tanda kurung.
+
+  Sebagai contoh, berikut adalah notasi _postfix_:
+
+  ```
+  1 2 3 + - 4 x yang berarti (1 - (2 + 3)) x 4
+  ```
+
+  Mekanisme pembacaan ekspresi _postfix_ dengan menggunakan _stack_ dijelaskan pada langkah-langkah berikut:
+
+  1. Jika ditemukan _operand_, _push_ ke dalam stack
+  2. Jika ditemukan _operator_, _pop_ dua kali untuk mendapatkan dua _operand_ teratas kemudian kalkulasikan kedua _operand_ dengan _operator_, dan _push_ hasilnya ke dalam _stack_
+
+  Pada contoh `1 2 3 + - 4 x`, didapatkan hasil pembacaan ekspresi sebagai berikut: 
+  
+
+    | STACK | EKSPRESI | OPERASI | KALKULASI |
+    | :---- | :---: | :--: | :--: |
+    | []     |      Initial State | | |
+    | [1]    |       [1] 2 3 + - 4 x | PUSH |
+    | [1, 2] |       1 [2] 3 + - 4 x | PUSH |
+    | [1, 2, 3] |   1 2 [3] + - 4 x | PUSH |
+    | [1, 2]    |    1 2 3 [+] - 4 x | POP | | 
+    | [1]       |    1 2 3 [+] - 4 x  | POP | 2 + 3 = 5 |
+    | [1, 5]    |   1 2 3 [+] - 4 x | PUSH 5 (Hasil Kalkulasi)
+    | [1]       |   1 2 3 + [-] 4 x  | POP |
+    | []        |    1 2 3 + [-] 4 x | POP | 1 - 5 = -4 |
+    | [-4]      |    1 2 3 + [-] 4 x | PUSH -4 (Hasil Kalkulasi)
+    | [-4, 4]   |    1 2 3 + - [4] x | PUSH
+    | [-4]      |    1 2 3 + - 4 [x] | POP
+    | []        |    1 2 3 + - 4 [x] | POP | -4  x 4 = -16 |
+    | [-16]     |    Final State | PUSH -16 (HASIL AKHIR) 
+   
 ## Queue
 
 ## Heap
