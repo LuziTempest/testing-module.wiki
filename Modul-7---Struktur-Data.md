@@ -157,7 +157,7 @@ Nilai elemen pada indeks ke 2 setelah diubah: 9
 ```
 
 ## Vector
-
+_Vector_ 
 ## Stack
 
 _Stack_ adalah struktur data yang menyimpan data sesuai dengan namanya yakni tumpukan. Informasi terbaru akan disimpan ke posisi paling atas tumpukan. Informasi atau data yang dapat diakses atau dihapus adalah data yang berada pada posisi paling atas tumpukan. Maka daripada itu, _stack_ memiliki konsep yang disebut dengan **_LIFO_** atau **_Last In First Out_**
