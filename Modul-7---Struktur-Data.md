@@ -7,6 +7,9 @@
   - [Mengakses Nilai pada Array](#mengakses-nilai-pada-array)
   - [Assign Nilai ke dalam Array](#assign-nilai-ke-dalam-array)
 - [Vector](#vector)
+  - [Deklarasi dan Inisialiasi _Vector_](#deklarasi-dan-inisialiasi-vector)
+  - [Operasi pada _Vector_](#operasi-pada-vector)
+  - [Aplikasi _Vector_](#aplikasi-vector)
 - [Stack](#stack)
   - [Deklarasi dan Inisialiasi _Stack_](#deklarasi-dan-inisialiasi-stack)
   - [Operasi pada _Stack_](#operasi-pada-stack)
@@ -157,7 +160,167 @@ Nilai elemen pada indeks ke 2 setelah diubah: 9
 ```
 
 ## Vector
-_Vector_ 
+
+_Vector_ adalah sebuah array dinamis yang dapat menyesuaikan ukurannya sendiri. Tidak seperti array biasa yang ukurannya tetap, vector dapat bertambah atau berkurang ukurannya sesuai dengan elemen yang ditambahkan atau dihapus. Hal ini membuat vector sangat berguna ketika kita membutuhkan struktur data yang fleksibel seperti array di C++.
+
+### Deklarasi dan Inisialiasi _Vector_
+
+Untuk mendeklarasikan dan menginisialisasi vector di C++, kita dapat menggunakan kelas vector dari Standard Template Library (STL).
+
+```cpp
+#include <vector>
+using namespace std;
+
+int main()
+{
+   vector<tipe_data> vector_name // tipe_data bisa berupa int, char, string, dll
+}
+```
+
+Selain itu, kita juga bisa menginisialisasi vector dengan ukuran tertentu atau daftar elemen yang kita inginkan.
+
+```cpp
+vector<int> vec1(5); // Vector dengan ukuran 5
+vector<int> vec2 = {1, 2, 3, 4, 5}; // Vector diinisialisasi dengan daftar nilai integer {1, 2, 3, 4, 5}
+```
+
+### Operasi pada _Vector_
+
+Selanjutnya yang tidak kalah penting adalah bagaimana mengoperasikan data yang disimpan kedalam _vector_. Terdapat beberapa fungsi yang berasosiasi dengan _vector_ untuk mengoperasikan data, antara lain:
+
+- **_Push Back_**
+
+   Fungsi push_back() digunakan untuk menambahkan elemen ke akhir vector. 
+
+   ```cpp
+    #include <vector>
+    using namespace std;
+
+    int main()
+    {
+        vector<int> vec;  // [ ]
+        vec.push_back(1); // [1]
+        vec.push_back(2); // [1, 2]
+    }
+   ```
+
+- **_Pop Back_**
+
+   Fungsi pop_back() digunakan untuk menghapus elemen terakhir dari vector.
+
+   ```cpp
+    #include <vector>
+    using namespace std;
+
+    int main()
+    {
+        vector<int>vec = {1, 2}; // [1, 2]
+        vec.pop_back(); // [1]
+    }
+   ```
+
+- **_Size_**
+
+   Fungsi size() digunakan untuk mengembalikan jumlah elemen di dalam vector.
+
+   ```cpp
+    #include <iostream>
+    #include <vector>
+    using namespace std;
+
+    int main()
+    {
+        vector<int>vec = {1, 2}; // [1, 2]
+        cout << "Jumlah Elemen : " << vec.size(); 
+    }
+   ```
+
+   Output
+   ```
+   Jumlah Elemen : 2
+   ```
+- **_Empty_**
+
+   Fungsi empty() digunakan untuk memeriksa apakah vector kosong (size = 0) atau tidak. Jika vector kosong maka fungsi akan mengembalikan nilai true dan false untuk kondisi sebaliknya.
+  
+  ```cpp
+    #include <iostream>
+    #include <vector>
+    using namespace std;
+
+    int main()
+    {
+        vector<int>vec;
+        cout << vec.empty();
+    }
+  ```
+
+  Output
+  ```
+  1
+  ```
+
+  Output berisi 1 karena vector vec kosong.
+
+- **_Front_**
+
+  Fungsi front() berguna untuk mendapatkan elemen paling depan dari vector.
+  ```cpp
+    #include <iostream>
+    #include <vector>
+    using namespace std;
+
+    int main()
+    {
+        vector<int>vec = {1, 2}; // [1, 2]
+        cout << vec.front(); 
+    }
+  ```
+  Output
+  ```
+  1
+  ```
+  Output berisi 1 karena data paling depan dari vector (indeks 0) bernilai 1.
+
+- **_Back_**
+
+  Fungsi back() berguna untuk mendapatkan elemen paling akhir dari vector.
+  ```cpp
+    #include <iostream>
+    #include <vector>
+    using namespace std;
+
+    int main()
+    {
+        vector<int>vec = {1, 2}; // [1, 2]
+        cout << vec.back(); 
+    }
+  ```
+  Output
+  ```
+  2
+  ```
+  Output berisi 2 karena data paling akhir dari vector (indeks terakhir) bernilai 2.
+
+- **_Clear_**
+
+  Fungsi clear() berguna untuk menghapus semua elemen di dalam vector. Pemanggilan fungsi vector ini akan mengakibatkan vector menjadi kosong.
+
+  ```cpp
+    #include <vector>
+    using namespace std;
+
+    int main()
+    {
+        vector<int>vec = {1, 2}; // [1, 2]
+        vec.clear();  // [ ] Vector sekarang kosong
+    }
+  ```
+
+### Aplikasi _Vector_
+
+Vector sangat fleksibel dan dapat digunakan dalam berbagai aplikasi. Salagh satunya sebagai array dinamis yang bisa digunakan saat kita tidak mengetahui ukuran array yang dibutuhkan pada waktu kompilasi. Untuk informasi lebih lanjut mengenai vector pada C++, dapat dibaca [di sini](https://en.cppreference.com/w/cpp/container/vector).
+
 ## Stack
 
 _Stack_ adalah struktur data yang menyimpan data sesuai dengan namanya yakni tumpukan. Informasi terbaru akan disimpan ke posisi paling atas tumpukan. Informasi atau data yang dapat diakses atau dihapus adalah data yang berada pada posisi paling atas tumpukan. Maka daripada itu, _stack_ memiliki konsep yang disebut dengan **_LIFO_** atau **_Last In First Out_**
