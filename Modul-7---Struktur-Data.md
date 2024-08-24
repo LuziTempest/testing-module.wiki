@@ -15,8 +15,13 @@
   - [Operasi pada _Stack_](#operasi-pada-stack)
   - [Aplikasi _Stack_](#aplikasi-stack)
 - [Queue](#queue)
+  - [Deklarasi dan Inisialiasi _Queue_](#deklarasi-dan-inisialisasi-queue)
+  - [Operasi pada _Queue_](#operasi-pada-queue)
 - [Heap](#heap)
 - [Set](#set)
+  - [Deklarasi dan Inisialiasi _Set_](#deklarasi-dan-inisialisasi-set)
+  - [Ciri Khas _Set_](#ciri-khas-set)
+  - [Operasi dalam _Set_](#operasi-dalam-set)
 - [Map](#map)
 
 ## Pengantar Struktur Data
