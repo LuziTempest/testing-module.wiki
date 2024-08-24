@@ -501,8 +501,492 @@ Selain mengetahui konsep kerja dari _stack_ dan mengetahui cara inisialisasi _st
 
 ## Queue
 
+_Queue_ adalah struktu data yang menyimpan informasi atau data dalam bentuk antrean. Data yang baru dimasukkan akan berada di posisi paling belakang antrean. Data yang akan diproses adalah data yang berada di posisi paling depan antrean atau data yang paling lama (paling awal) masuk ke antrean. Oleh karena itu, _queue_ memiliki konsep **_FIFO_** atau _First In First Out_.
+
+<div align=center>
+
+![image](https://github.com/user-attachments/assets/d5d02009-ac3e-49db-943e-ab2e3b6a2d92)
+
+<em>Ilustrasi Struktur Data Queue</em>
+</div>
+
+### Deklarasi dan Inisialisasi _Queue_
+
+Deklarasi dan Inisialisasi _Queue_ dapat dengan mudah dilakukan pada C++ dengan memanfaatkan _Standard Template Library_ (_STL_).
+
+```cpp
+#include <queue>
+using namespace std;
+
+int main () {
+  queue<DATA_TYPES> queue_name;
+}
+```
+
+Setelah di deklarasi, _queue_ akan berisi elemen _default_ sesuai tipe data masing-masing, misalnya jika _queue_ berisi int maka nilai defaultnya adalah 0, jika _char_ maka defaultnya adalah string kosong. 
+
+#### Operasi pada Queue
+
+Terdapat beberapa fungsi yang dapat dimanfaatkan untuk melakukan operasi terhadap data yang ada di dalam _queue_. Beberapa operasi yang dapat dimanfaatkan antara lain: 
+
+- _push_
+
+  _Push_ merupakan fungsi yang digunakan untuk menambahkan elemen ke posisi paling belakang antrean. Fungsi ini membutuhkan satu argumen yakni elemen yang akan di _push_ ke dalam _queue_.
+
+  ```cpp
+  #include <queue>
+  using namespace std;
+
+  int main () {
+    queue<int> q1;
+    q1.push(13);
+    q1.push(9);
+    q1.push(6); 
+  }
+  ```
+
+  Setelah dilakukan _push_ seperti kode diatas, maka kondisi _queue_ terkini menjadi
+
+  ```
+  q1: [13, 9, 6]
+  ```
+
+- _pop_
+
+  _Pop_ adalah fungsi yang digunakan untuk menghapus elemen yang berada di posisi terdepan antrean.
+
+  ```cpp
+  #include <queue>
+  using namespace std;
+
+  int main () {
+    queue<int> q1;
+    q1.push(13);
+    q1.push(9);
+    q1.push(6);
+    q1.pop();
+    q1.pop();
+  }
+  ```
+
+  Pada contoh kode diatas, kondisi awal dan akhir dari _queue_ adalah sebagai berikut: 
+
+  ```
+  Setelah push elemen 6:  [13, 9, 6]
+  Setelah 2 kali pop:     [6]
+  ```
+
+- _empty_
+
+  _Empty_ merupakan fungsi yang digunakan untuk mengecek apakah _queue_ kosong atau tidak. Fungsi ini akan mengembalikan boolean, _**true**_ jika _queue_ dalam kondisi kosong, dan _**false**_ jika sebaliknya.
+
+  ```cpp
+  #include <queue>
+  using namespace std;
+
+  int main () {
+    queue<int> q1;
+    q1.empty(); // true
+    q1.push(2);
+    q1.empty(); // false
+  }
+  ```
+- _size_
+
+  _Size_ merupakan fungsi untuk mendapatkan ukuran dari _queue_ atau jumlah elemen yang terdapat didalam _queue_. Fungsi ini mengembalikan integer yang menyatakan jumlah elemen.
+
+  ```cpp
+  #include <queue>
+  using namespace std;
+
+  int main () {
+    queue<int> q1;
+    q1.size(); // 0
+    q1.push(2);
+    q1.size(); // 1
+  }
+  ```
+
+- _front_
+
+  _Front_ merupakan fungsi yang digunakan untuk mendapatkan nilai dari elemen yang berada di posisi paling depan antrean.
+
+  ```cpp
+  #include <queue>
+  using namespace std;
+
+  int main () {
+    queue<int> q1;
+    q1.push(13);
+    q1.push(9);
+    q1.push(6);
+    q1.front(); // 13
+  }
+  ```
+
+  Output yang didapatkan adalah 13 karena angka 13 adalah elemen yang di _input_ pertama kedalam _queue_ sehingga berada di posisi terdepan.
+
+- _back_
+
+  _Back_ merupakan fungsi yang digunakan untuk mendapatkan nilai dari elemen yang berada di posisi paling belakang antrean.
+
+  ```cpp
+  #include <queue>
+  using namespace std;
+
+  int main () {
+    queue<int> q1;
+    q1.push(13);
+    q1.push(9);
+    q1.push(6);
+    q1.back(); // 6
+  }
+  ```
+
+  Output yang didapatkan adalah 6 karena angka 6 adalah elemen yang di _input_ terakhir kedalam _queue_ sehingga berada di posisi paling belakang.
+
+
 ## Heap
 
 ## Set
+
+_Set_ merupakan struktur data yang merupakan kontainer berjenis asosiatif dimana setiap elemen harus memiliki nilai yang **unik**. Nilai-nilai yang disimpan ke dalam _set_ diurutkan secara spesifik, baik dalam urutan naik (_ascending_) atau turun (_descending_). 
+
+#### Deklarasi dan Inisialisasi _Set_
+
+Untuk melakukan deklarasi _Set_, dalam C++ dapat dilakukan dengan mudah menggunakan _Standard Template Library_ (_STL_). 
+
+```
+set<DATA_TYPES> SET_NAMES;
+```
+
+Setelah melakukan deklarasi, secara default _Set_ berada dalam kondisi kosong. Untuk melakukan inisialisasi yang paling sederhana dapat dilakukan dengan cara berikut: 
+
+```cpp
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main(){
+    set<int> angka;
+    angka = {1, 2, 3, 4, 5};
+}
+```
+
+atau secara langsung 
+
+```cpp
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main(){
+    set<int> angka = {1, 2, 3, 4, 5};
+}
+```
+
+#### Ciri Khas Set
+
+_Set_ memiliki beberapa ciri khas yang membedakannya dengan struktur data lainnya, antara lain:
+
+1. Penyimpanan elemen dalam _Set_ disusun secara terurut (_sorted_). Secara default urutan penyimpanan elemen dalam _Set_ disusun secara naik (_ascending_). Namun, kita dapat mengubah urutan penyimpanan elemen dalam _Set_ sehingga menjadi turun (_descending_) dengan menggunakan kode ini saat deklarasi _Set_:
+
+    ```
+    set <data_type, greater<data_type>> set_name;
+    ```
+
+2. Seluruh elemen yang disimpan ke dalam _set_ adalah **unik**. Hal ini membuat struktur data _set_ menghindari adanya elemen yang duplikat. Apabila terdapat elemen yang duplikat maka hanya akan disimpan satu saja elemen ke dalam _set_.
+
+3. Elemen atau nilai yang disimpan ke dalam _set_ bersifat _**immutable**_, artinya ketika suatu nilai disimpan ke dalam _set_ maka nilai tersebut tidak dapat dimodifikasi, namun tetap dapat untuk dihapus.
+
+4. Teknik pencarian dalam _set_ mengimplementasikan teknik **Binary Search Tree**
+
+5. Elemen elemen yang disimpan ke dalam _set_ tidak **diindeks (_unindexed_)**.
+
+#### Operasi dalam Set
+
+Terdapat banyak sekali fungsi yang dapat dimanfaatkan untuk melakukan operasi terhadap data yang ada di dalam _set_. Beberapa operasi yang dapat dimanfaatkan antara lain: 
+
+- _begin_ dan _end_
+
+  _begin_ adalah fungsi yang digunakan untuk mengembalikan _iterator_ yang menunjuk ke elemen pertama dari _set_. Sedangkan _end_ mengembalikan _iterator_ yang menunjuk ke elemen terakhir dari _set_. Kedua fungsi ini kerap kali digunakan untuk menelusuri seluruh bagian dalam _set_ dan biasanya dipadukan dengan perulangan. 
+
+  ```cpp
+  #include <iostream>
+  #include <set>
+  using namespace std;
+
+  int main(){
+      set<int> angka = {1, 4, 2, 3, 5};
+      for (auto it = angka.begin(); it != angka.end(); ++it)
+          cout << ' ' << *it;
+  }
+  ```
+
+  Output: 
+
+  ```
+  1 2 3 4 5
+  ```
+
+- _size_
+
+  _Size_ adalah fungsi yang digunakan untuk mendapatkan ukuran atau jumlah elemen yang berada di dalam _set_. Fungsi ini akan mengembalikan integer yang menyatakan jumlah elemen.
+
+  ```cpp
+  #include <iostream>
+  #include <set>
+  using namespace std;
+
+  int main(){
+    set<int> angka = {1, 4, 2, 3, 5};
+    cout << angka.size();
+  }
+  ```
+
+  Output: 
+
+  ```
+  5
+  ```
+  Apabila terdapat elemen yang duplikat maka hanya akan terhitung satu. Misalnya dari contoh diatas isi _set_ nya adalah 1, 1, 2, 2, 4 maka _size_ dari _set_ tersebut adalah 3 yakni elemen 1, 2, dan 4.
+
+- _max size_
+
+  Fungsi _max size_ akan mengembalikan ukuran atau jumlah elemen maksimal yang dapat dimasukkan ke dalam _set_.
+
+  ```cpp
+  #include <iostream>
+  #include <set>
+  using namespace std;
+
+  int main(){
+    set<int> angka = {1, 4, 2, 3, 5};
+    cout << "Maximum size dari set angka diatas adalah : " << angka.max_size();
+  }
+  ```
+
+  Output:
+
+  ```
+  Maximum size dari set angka diatas adalah : 461168601842738790
+  ```
+
+- _empty_
+
+  _Empty_ digunakan untuk mengecek apakah suatu _set_ kosong atau tidak. Fungsi ini mengembalikan boolena, _**true**_ jika _set_ kosong dan _**false**_ jika sebaliknya.
+
+  ```cpp
+  #include <iostream>
+  #include <set>
+  using namespace std;
+
+  int main(){
+    set<int> angka;
+    cout << "Kondisi awal : " << angka.empty() << endl;
+    angka = {1, 4, 2, 3, 5};
+    cout << "Kondisi akhir : " << angka.empty();
+  }
+  ```
+
+  Output: 
+  ```
+  Kondisi awal : 1
+  Kondisi akhir : 0
+  ```
+
+- _insert_
+
+  _insert_ digunakan untuk menambahkan elemen baru ke dalam _set_. Fungsi _insert_ dapat digunakan untuk menambahkan elemen baru secara langsung, atau menambahkan elemen ke posisi tertentu dengan mencantumkan posisi _iterator_. Berikut adalah _pseudocode_ atau penulisan sintaksis untuk fungsi _insert_.
+
+  ```
+  Insert Elemen Baru Secara Langsung ke dalam Set
+  iterator set_name.insert(element)
+
+  Untuk Insert Elemen Pada Range Tertentu
+  void set_name.insert(iterator position1, iterator position2) 
+  ```
+
+  Sebagai contoh, berikut adalah implementasi kedua metode _insert_ secara sederhana:
+
+  ```cpp
+  #include <bits/stdc++.h>
+  using namespace std;
+
+  int main(){
+      set<int> s1;
+      s1.insert(1);
+      s1.insert(4);
+      s1.insert(2);
+      s1.insert(5);
+      s1.insert(3);
+
+      cout << "Elemen pada Set 1: ";
+      for (auto it = s1.begin(); it != s1.end(); it++)
+          cout << *it << " ";
+
+      set<int> s2;
+
+      s2.insert(s1.find(3), s1.end());
+
+      cout << "\nElemen pada Set 2: ";
+      for (auto it = s2.begin(); it != s2.end(); it++)
+          cout << *it << " ";
+
+  }
+  ```
+
+  Output:
+  ```
+  Elemen pada Set 1: 1 2 3 4 5 
+  Elemen pada Set 2: 3 4 5 
+  ```
+
+- _erase_
+
+  Fungsi _erase_ digunakan untuk menghapus elemen yang ada di dalam _set_. Fungsi _erase_ juga terdapat beberapa variasi untuk menggunakannya, yakni menggunakan nilai dari elemen yang akan dihapus, posisi elemen yang akan dihapus, dan range posisi elemen apa saja yang akan dihapus. Perbedaan ini dinyatakan dari argumen yang diberikan saat pemanggilan fungsi ini. Berikut ini _pseudocode_ atau penulisan sintaksis dari fungsi _erase_.
+
+  ```
+  setname.erase(position)
+  setname.erase(startingposition, endingposition)
+  setname.erase(value)
+  ```
+
+  Sebagai contoh, berikut ini adalah implementasi dari beberapa metode untuk menghapus elemen dalam _set_.
+
+  - Hapus berdasarkan posisi
+
+    ```cpp
+    #include <iostream>
+    #include <set>
+
+    using namespace std;
+
+    int main(){
+      set<int> angka{ 1, 2, 3, 4, 5 };
+        set<int>::iterator it;
+
+        it = angka.begin();
+
+        it++;
+
+        angka.erase(it);
+        
+        for (auto it = angka.begin();
+            it != angka.end(); ++it)
+            cout << ' ' << *it;
+        
+    }
+    ```
+
+    Output: 
+    ```
+    1 3 4 5
+    ```
+
+  - Hapus elemen pada rentang tertentu 
+
+    ```cpp
+    #include <iostream>
+    #include <set>
+
+    using namespace std;
+
+    int main(){
+      set<int> angka{ 1, 2, 3, 4, 5 };
+      set<int>::iterator it1, it2;
+
+      it1 = angka.begin();
+      it2 = angka.end();
+
+      it1++;
+      it1++;
+
+      angka.erase(it1, it2);
+        
+      for (auto it = angka.begin(); it != angka.end(); ++it)
+        cout << ' ' << *it;
+    }
+    ```
+    Output: 
+    ```
+    1 2
+    ```
+  
+  - Menghapus Elemen berdasarkan Value 
+
+    ```cpp
+    #include <iostream>
+    #include <set>
+    #include <string>
+
+    using namespace std;
+
+    int main(){
+
+      set<string> schematics{ "National", "Programming", "Contest", "2024" };
+      schematics.erase("Programming");
+      for (auto it = schematics.begin(); it != schematics.end(); ++it)
+        cout << ' ' << *it;
+        
+    }
+    ```
+
+    Output: 
+    ```
+    2024 Contest National
+    ```
+
+- _find_ 
+
+  _find_ merupakan fungsi untuk melakukan pencarian ke dalam _set_ yang mengembalikan iterator ke elemen dicari dalam _set_ jika ditemukan, jika tidak, mengembalikan iterator ke akhir. 
+
+  ```cpp
+  #include <iostream>
+  #include <set>
+
+  using namespace std;
+
+  int main(){
+    set<int> s1{ 1, 4, 5, 2, 3 };
+
+      auto lower_bound = s1.find(2); 
+      
+      for(auto it = lower_bound; it != s1.end(); ++it){
+        cout << " " << *it;
+      }
+      
+  }
+  ```
+
+  Output: 
+  ```
+  2 3 4 5
+  ```
+  Output tersebut didapat karena pada batas bawah atau _lower bound_ kita mencoba menemukan posisi atau _iterator_ dari elemen 2. Elemen 2 berada pada posisi atau _iterator_ kedua dalam set. Sehingga pada perulangan, iterasi dimulai dari posisi kedua yakni elemen bernilai 2. 
+
+- _clear_
+
+  _Clear_ merupakan fungsi yang berfungsi untuk menghapus seluruh elemen pada _set_ (mengosongkan _set_).
+
+  ```cpp
+  #include <iostream>
+  #include <set>
+
+  using namespace std;
+
+  int main(){
+    set<int> s1{ 1, 4, 5, 2, 3 };
+    s1.clear();
+    cout << s1.empty();
+  }
+  ```
+
+  Output:
+  ```
+  1
+  ```
+
+  Terlihat pada output muncul angka 1 atau _true_ yang merupakan hasil pengecekan menggunakan fungsi _empty_ setelah _set_ di _clear_.
 
 ## Map
