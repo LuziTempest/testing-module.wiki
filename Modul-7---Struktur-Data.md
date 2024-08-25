@@ -18,6 +18,9 @@
   - [Deklarasi dan Inisialiasi _Queue_](#deklarasi-dan-inisialisasi-queue)
   - [Operasi pada _Queue_](#operasi-pada-queue)
 - [Heap](#heap)
+  - [Deklarasi dan Inisialiasi _Priority Queue_](#deklarasi-dan-inisialisasi-priority-queue)
+  - [Operasi pada _Priority Queue_](#operasi-pada-priority_queue)
+  - [Aplikasi _Priority Queue_](#aplikasi-priority_queue)
 - [Set](#set)
   - [Deklarasi dan Inisialiasi _Set_](#deklarasi-dan-inisialisasi-set)
   - [Ciri Khas _Set_](#ciri-khas-set)
@@ -655,6 +658,186 @@ Terdapat beberapa fungsi yang dapat dimanfaatkan untuk melakukan operasi terhada
 
 
 ## Heap
+
+_Heap_ adalah struktur data berbentuk pohon biner yang memenuhi sifat heap, di mana elemen pada setiap nodenya memiliki nilai yang lebih besar atau lebih kecil daripada elemen-elemen node pada anak-anaknya, tergantung pada jenis heap yang digunakan. Heap digunakan secara umum dalam implementasi priority queue.
+
+_Priority queue_ adalah struktur data yang mirip dengan queue biasa, namun dengan satu perbedaan utama: setiap elemen dalam priority queue memiliki prioritas yang menentukan urutan elemen tersebut saat dikeluarkan dari queue.
+
+#### Deklarasi dan Inisialisasi
+
+Untuk melakukan deklarasi _priority queue_, dalam C++ dapat dilakukan dengan mudah menggunakan _Standard Template Library_ (_STL_) queue. 
+
+```cpp
+#include <queue>
+using namespace std;
+
+int main()
+{
+    priority_queue<tipe_data> nama_pq;
+}
+
+```
+
+Setelah melakukan deklarasi seperti diatas, secara default _priotiy queue_ berada dalam kondisi kosong. Untuk menambah atau menghapus data, kita bisa menggunakan operasi-operasi yang tersedia pada priority queue.
+
+#### Operasi pada Priority Queue
+
+Selanjutnya yang tidak kalah penting adalah bagaimana mengoperasikan data yang disimpan kedalam priority queue. Terdapat beberapa fungsi yang berasosiasi dengan priority queue untuk mengoperasikan data, antara lain:
+
+- **_push_**
+
+   Operasi push berguna untuk menambahkan elemen / data kedalam priority queue.
+
+   ```cpp
+    #include <queue>
+    #include <iostream>
+    using namespace std;
+
+    int main()
+    {
+        priority_queue<int> pq;
+        pq.push(10);
+        pq.push(30);
+        pq.push(20);
+        pq.push(5);
+
+        while (!pq.empty())
+        {
+            cout << pq.top() << " ";
+            pq.pop();
+        }
+    }
+
+   ```
+   Output
+   ```
+   30 20 10 5 
+   ```
+
+   Secara default, priority_queue di C++ diimplementasikan sebagai max-heap. Ini berarti elemen terbesar akan selalu berada di posisi paling atas (root) dari heap. Untuk melakukan pengurutan secara terbalik dari kondisi defaultnya, kita bisa melakukan deklarasi prioirty queue seperti dibawah ini.
+
+   ```cpp
+    #include <queue>
+    #include <iostream>
+    using namespace std;
+
+    int main()
+    { 
+        priority_queue<int, vector<int>, greater<int>> pq;
+        pq.push(10);
+        pq.push(30);
+        pq.push(20);
+        pq.push(5);
+
+        while (!pq.empty())
+        {
+            cout << pq.top() << " ";
+            pq.pop();
+        }
+    }
+
+   ```
+
+   Output
+   ```
+   5 10 20 30
+   ```
+
+- **_pop_**
+
+   Operasi pop berguna untuk menghapus elemen dengan prioritas tertinggi dari priority queue.
+
+   ```cpp
+    #include <queue>
+    #include <iostream>
+    using namespace std;
+
+    int main()
+    { 
+        priority_queue<int> pq;
+        pq.push(10);
+        pq.pop();
+        cout << pq.size() << endl;
+    }
+   ```
+   Output
+   ```
+   0
+   ```
+
+- **_top_**
+
+   Operasi top memiliki fungsi untuk Mmngembalikan elemen dengan prioritas tertinggi tanpa menghapusnya.
+
+   ```cpp
+    #include <queue>
+    #include <iostream>
+    using namespace std;
+
+    int main()
+    { 
+        priority_queue<int> pq;
+        pq.push(10);
+        pq.push(30);
+        cout << pq.top() << endl;
+    }
+    ```
+    Output
+    ```
+    30
+    ```
+
+- **_empty_**
+
+  Operasi empty berguna untuk mengecek apakah priority queue kosong. Apabila priority queue kosong, maka fungsi empty() akan mengembalikan nilai True atau 1 dan mengembalikan nilai False atau 0 jika priority queue tidak kosong.
+
+  ```cpp
+    #include <queue>
+    #include <iostream>
+    using namespace std;
+
+    int main()
+    { 
+        priority_queue<int> pq;
+        pq.push(10);
+        pq.push(30);
+        cout << pq.empty() << endl;
+        pq.pop();
+        pq.pop();
+        cout << pq.empty() << endl;
+    }
+  ```
+  Output
+  ```
+  0
+  1
+  ```
+
+- **_size_**
+
+  Operasi size berguna untuk mengembalikan jumlah elemen / data yang ada di dalam priority queue.
+
+  ```cpp
+    #include <queue>
+    #include <iostream>
+    using namespace std;
+
+    int main()
+    { 
+        priority_queue<int> pq;
+        pq.push(10);
+        pq.push(30);
+        cout << pq.size() << endl;
+    }
+  ```
+  Output
+  ```
+  2
+  ```
+
+#### Aplikasi _Priority Queue_
+
+Priority Queue adalah elemen kunci dalam algoritma Dijkstra, memungkinkan pemrosesan simpul dengan jarak terpendek secara efisien. Struktur ini menyimpan simpul-simpul dari graf dengan prioritas berdasarkan jarak terpendek yang diketahui dari simpul awal, sehingga simpul dengan jarak terkecil selalu diproses terlebih dahulu. Dengan menggunakan Priority Queue, algoritma Dijkstra dapat mengakses dan memperbarui simpul dengan waktu yang efisien, mengurangi jumlah operasi yang diperlukan dan memastikan bahwa jalur terpendek ditemukan dengan cepat. Tanpa Priority Queue, algoritma akan jauh lebih lambat dan kurang efisien. Detail mengenai algoritma Djisktra akan dipelajari di modul selanjutnya.
 
 ## Set
 
