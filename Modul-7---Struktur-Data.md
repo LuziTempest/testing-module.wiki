@@ -23,6 +23,9 @@
   - [Ciri Khas _Set_](#ciri-khas-set)
   - [Operasi dalam _Set_](#operasi-dalam-set)
 - [Map](#map)
+  - [Deklarasi dan Inisialiasi _Map_](#deklarasi-dan-inisialisasi-map)
+  - [Operasi dalam _Map_](#operasi-dalam-map)
+  - [Aplikasi _Map_](#aplikasi-map)
 
 ## Pengantar Struktur Data
 
@@ -995,3 +998,190 @@ Terdapat banyak sekali fungsi yang dapat dimanfaatkan untuk melakukan operasi te
   Terlihat pada output muncul angka 1 atau _true_ yang merupakan hasil pengecekan menggunakan fungsi _empty_ setelah _set_ di _clear_.
 
 ## Map
+_Map_ adalah struktur data asosiatif dalam C++ yang menyimpan elemen-elemen dalam pasangan _key-value_. Key (kunci) digunakan untuk mengidentifikasi elemen secara unik, sedangkan value (nilai) adalah data yang terkait dengan kunci tersebut. Map menyediakan cara yang efisien untuk mencari, menambahkan, dan menghapus elemen berdasarkan kunci.
+
+<div align="center">
+
+![image](https://github.com/user-attachments/assets/2362e099-0b75-4a16-bc67-974ad08e6669)
+
+<em>Ilustrasi Struktur Data Map</em>
+</div>
+
+### Deklarasi dan Inisialisasi Map
+Dalam C++, map dapat dideklarasikan dengan menggunakan Standard Template Library (STL) sebagai berikut:
+
+```cpp
+map<key_type, value_type> map_name;
+```
+
+- key_type adalah tipe data dari kunci (key).
+- value_type adalah tipe data dari nilai (value).
+- map_name adalah nama dari map yang dideklarasikan.
+
+### Operasi dalam _Map_
+Beberapa operasi yang umum dilakukan pada map termasuk:
+
+- **_insert_**
+
+    Insert digunakan untuk menambahkan elemen baru ke dalam map. Jika kunci yang dimasukkan sudah ada, nilai yang terkait dengan kunci tersebut akan diperbarui.
+
+    ```cpp
+    #include <iostream>
+    #include <map>
+    using namespace std;
+
+    int main()
+    {
+        map<int, string> student;
+        student.insert({1, "A"});
+        student.insert({2, "B"});
+
+        for (const auto &entry : student)
+        {
+            cout << entry.first << " : " << entry.second << endl;
+        }
+
+        // Menambahkan elemen dengan kunci yang sudah ada
+        student[2] = "C";
+
+        for (const auto &entry : student)
+        {
+            cout << entry.first << " : " << entry.second << endl;
+        }
+    }
+    ```
+
+    Output 
+
+    ```cpp
+    1 : A
+    2 : C
+    ```
+
+-  **_erase_**
+
+    Erase digunakan untuk menghapus elemen dari map berdasarkan kunci atau posisi iterator.
+
+    ```cpp
+    #include <iostream>
+    #include <map>
+    using namespace std;
+
+    int main() {
+        map<int, string> student = {{1, "A"}, {2, "B"}, {3, "C"}};
+
+        student.erase(2);  // Hapus elemen dengan kunci 2
+
+        for (const auto &entry : student) {
+            cout << entry.first << " : " << entry.second << endl;
+        }
+    }
+    ```
+
+    Output
+
+    ```
+    1 : A
+    3 : C
+    ```
+
+- **_find_**
+
+    Find digunakan untuk mencari elemen dengan kunci tertentu dalam map. Jika ditemukan, fungsi ini mengembalikan iterator ke elemen yang sesuai; jika tidak, mengembalikan iterator ke end.
+
+    ```cpp
+    #include <iostream>
+    #include <map>
+    using namespace std;
+
+    int main() {
+        map<int, string> student = {{1, "A"}, {2, "B"}, {3, "C"}};
+
+        auto it = student.find(2);
+        if (it != student.end()) {
+            cout << "Ditemukan: " << it->first << " : " << it->second << endl;
+        } else {
+            cout << "Tidak ditemukan" << endl;
+        }
+    }
+    ```
+
+    Output
+    ```
+    Ditemukan: 2 : B
+    ```
+
+- **_size_**
+
+    Sesuai dengan namanya, size digunakan untuk mendapatkan jumlah elemen yang ada dalam map.
+
+    ```cpp
+    #include <iostream>
+    #include <map>
+    using namespace std;
+
+    int main() {
+        map<int, string> student = {{1, "A"}, {2, "B"}, {3, "C"}};
+        cout << "Total Elemen: " << student.size() << endl;
+    }
+    ```
+
+    Output
+
+    ```cpp
+    Total Elemen: 3
+    ```
+
+- **_empty_**
+
+   Empty digunakan untuk memeriksa apakah map kosong atau tidak. Fungsi ini mengembalikan true (1) jika kosong dan false (0) jika tidak.
+
+   ```cpp
+    #include <iostream>
+    #include <map>
+    using namespace std;
+
+    int main() {
+        map<int, string> student;
+        cout << "Kosong? " << student.empty() << endl;
+
+        student[1] = "A";
+        cout << "Kosong? " << student.empty() << endl;
+    }
+   ```
+
+   Output
+   ```
+   Kosong? 1
+   Kosong? 0
+   ```
+
+- **_clear_**
+
+   Clear digunakan untuk menghapus semua elemen dalam map, sehingga map menjadi kosong.
+
+   ```cpp
+    #include <iostream>
+    #include <map>
+    using namespace std;
+
+    int main() {
+        map<int, string> student = {{1, "Alice"}, {2, "Bob"}, {3, "Charlie"}};
+        student.clear();
+        cout << "Kosong? " << student.empty() << endl;
+    }
+    ```
+
+    Output
+    ```
+    Kosong? 1
+    ```
+### Aplikasi _Map_
+
+Map di C++ memiliki banyak kegunaan, terutama ketika kita perlu menyimpan data yang memiliki hubungan satu-ke-satu, seperti dictionary, tabel hash, dan sebagainya. Penggunaan map yang lebih lanjut bisa melibatkan multimap untuk menyimpan beberapa nilai dengan kunci yang sama, atau menggunakan unordered_map untuk performa yang lebih cepat pada pencarian elemen.
+    
+ 
+
+   
+    
+    
