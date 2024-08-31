@@ -58,8 +58,6 @@ Modul ini disusun oleh Tim Scientific Committee Schematics National Programming 
 * Representasi Graf
 * Traversal Graf
 * Shortest Path
-* Minimum Spanning Tree
-* Travelling Salesman Problem
 
 ### Modul 9 - Paradigma Penyelesaian Masalah
 _TBA_

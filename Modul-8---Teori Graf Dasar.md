@@ -16,8 +16,10 @@
   - [DFS (*Depth-First Search*)](#dfs-depth-first-search)
   - [BFS (*Breadth-First Search*)](#bfs-breadth-first-search)
 - [Shortest Path](#shortest-path)
-- [Minimum Spanning Tree](#minimum-spanning-tree)
-- [Travelling Salesman Problem](#travelling-salesman-problem)
+  - [Dijkstra](#dijkstra)
+  - [Bellman-Ford](#bellman-ford)
+  - [Floyd-Warshall](#floyd-warshall)
+  - [Travelling Salesman Problem](#travelling-salesman-problem)
 
 ## Konsep Graf
 
@@ -452,6 +454,10 @@ int main(){
 
 ## Shortest Path
 
-## Minimum Spanning Tree
+### Dijkstra
 
-## Travelling Salesman Problem
+### Bellman-Ford
+
+### Floyd-Warshall
+
+### Travelling Salesman Problem
