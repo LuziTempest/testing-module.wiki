@@ -52,8 +52,9 @@ Modul ini disusun oleh Tim Scientific Committee Schematics National Programming 
 * Set
 * Map
 
-### Modul 8 - Teori Graf Dasar
-_TBA_
+### [Modul 8 - Teori Graf Dasar](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-8-%E2%80%90-Teori-Graf-Dasar)
+* Graf
+* Shortest Path
 
 ### Modul 9 - Paradigma Penyelesaian Masalah
 _TBA_
