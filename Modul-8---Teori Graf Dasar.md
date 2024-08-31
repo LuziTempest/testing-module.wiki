@@ -81,7 +81,7 @@ Pada graf tidak berbobot:
 <table align="center">
   <tr>
     <td>
-      <table border="1" height=170>
+      <table border="1">
         <tr>
           <th></th>
           <th>A</th>
@@ -120,7 +120,7 @@ Pada graf tidak berbobot:
       </table>
     </td>
     <td>
-      <img src="https://github.com/user-attachments/assets/fc30b3f9-6463-40cd-bf1b-1bc7d64f4761" alt="matrix_unweighted" height="170">
+      <img src="https://github.com/user-attachments/assets/fc30b3f9-6463-40cd-bf1b-1bc7d64f4761" alt="matrix_unweighted">
     </td>
   </tr>
 </table>
@@ -132,7 +132,7 @@ Pada graf berbobot:
 <table align="center">
   <tr>
     <td>
-      <table border="1" height=170>
+      <table border="1">
         <tr>
           <th></th>
           <th>A</th>
@@ -171,7 +171,7 @@ Pada graf berbobot:
       </table>
     </td>
     <td>
-      <img src="https://github.com/user-attachments/assets/69b87ae7-6aa4-432a-bc3a-7b9211c8ad5d" alt="matrix_weighted" height="170">
+      <img src="https://github.com/user-attachments/assets/69b87ae7-6aa4-432a-bc3a-7b9211c8ad5d" alt="matrix_weighted">
     </td>
   </tr>
 </table>
@@ -252,7 +252,7 @@ Pada graf tidak berbobot, cukup simpan *node-node* tetangga :
 <table align="center">
   <tr>
     <td>
-      <table border="1" height=170>
+      <table border="1">
         <tr>
           <th>Node</th>
           <th>Tetangga</th>
@@ -276,7 +276,7 @@ Pada graf tidak berbobot, cukup simpan *node-node* tetangga :
       </table>
     </td>
     <td>
-      <img src="https://github.com/user-attachments/assets/fc30b3f9-6463-40cd-bf1b-1bc7d64f4761" alt="matrix_unweighted" height="170">
+      <img src="https://github.com/user-attachments/assets/fc30b3f9-6463-40cd-bf1b-1bc7d64f4761" alt="matrix_unweighted">
     </td>
   </tr>
 </table>
@@ -286,7 +286,7 @@ Pada graf berbobot, simpan *node-node* tetangga beserta bobotnya :
 <table align="center">
   <tr>
     <td>
-      <table border="1" height=170>
+      <table border="1">
         <tr>
           <th>Node</th>
           <th>Tetangga dan Bobot</th>
@@ -310,7 +310,7 @@ Pada graf berbobot, simpan *node-node* tetangga beserta bobotnya :
       </table>
     </td>
     <td>
-      <img src="https://github.com/user-attachments/assets/69b87ae7-6aa4-432a-bc3a-7b9211c8ad5d" alt="matrix_weighted" height="170">
+      <img src="https://github.com/user-attachments/assets/69b87ae7-6aa4-432a-bc3a-7b9211c8ad5d" alt="matrix_weighted">
     </td>
   </tr>
 </table>
@@ -376,7 +376,7 @@ Pada *Edge List*, akan disimpan list semua *edge* yang ada dalam suatu graf. Pen
 <table align="center">
   <tr>
     <td>
-      <table border="1" height=170>
+      <table border="1">
         <tr>
           <th>No</th>
           <th>Edge</th>
@@ -400,7 +400,7 @@ Pada *Edge List*, akan disimpan list semua *edge* yang ada dalam suatu graf. Pen
       </table>
     </td>
     <td>
-      <img src="https://github.com/user-attachments/assets/c45a0ab9-64b0-4a59-a160-201b037b48ef" alt="edge_list" height="170">
+      <img src="https://github.com/user-attachments/assets/c45a0ab9-64b0-4a59-a160-201b037b48ef" alt="edge_list">
     </td>
   </tr>
 </table>
