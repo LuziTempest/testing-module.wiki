@@ -448,9 +448,81 @@ int main(){
 ```
 
 ## Traversal Graf
+Traversal graf menggunakan DFS (Depth-First Search) dan BFS (Breadth-First Search) adalah dua metode yang umum digunakan untuk menjelajahi atau menelusuri node dan edge dalam graf. Berikut adalah penjelasan lengkap tentang masing-masing metode:
 
 ### DFS (*Depth-First Search*)
+DFS adalah algoritma traversal yang menjelajahi graf dengan cara menelusuri satu jalur hingga ke simpul terdalam sebelum mundur dan mengeksplorasi jalur lainnya.
+
+```cpp
+void dfs(vector<long> &result, long start){
+    vector<bool> visited(vertex, false);
+    stack<long> st;
+
+    st.push(start);
+    visited[start] = true;
+    result.push_back(start);
+
+    while(!st.empty()){
+        long temp = st.top();
+        st.pop();
+
+        if(!visited[temp]){
+            result.push_back(temp);
+            visited[temp] = true;
+        }
+
+        for(auto it:adjList[temp]){
+            if (!visited[it.first])
+                st.push(it.first);
+        }
+    }
+}
+```
+DFS menggunakan struktur data stack, yang dapat diimplementasikan secara eksplisit dengan stack. Dengan menggunakan DFS, setiap node pada graf akan dikunjungi dengan urutan sebagai berikut.
+
+<img height="300" alt="cyclic" src="https://github.com/user-attachments/assets/02efdbaf-8539-415d-9f55-7125cc442e2e">
+
+
+```
+0 3 1 4 2
+```
+
+Apabila dimulai dari node 0.
+
 ### BFS (*Breadth-First Search*)
+BFS adalah algoritma traversal yang menjelajahi graf dengan cara menelusuri semua tetangga dari node saat ini sebelum bergerak lebih jauh. 
+
+```cpp
+void bfs(vector<long> &result, long start){
+    vector<bool> visited(vertex, false);
+    queue<long> q;
+
+    q.push(start);
+    visited[start] = true;
+    result.push_back(start);
+
+    while(!q.empty()){
+        long temp = q.front();
+        q.pop();
+
+        for(auto it:adjList[temp]){
+            if (!visited[it.first]){
+                q.push(it.first);
+                visited[it.first] = true;
+                result.push_back(it.first);
+            }
+        }
+    }
+}
+```
+BFS menggunakan struktur data queue, yang memungkinkan traversal level-by-level. Dengan menggunakan BFS, setiap node pada graf akan dikunjungi dengan urutan sebagai berikut.
+
+<img height="300" alt="cyclic" src="https://github.com/user-attachments/assets/02efdbaf-8539-415d-9f55-7125cc442e2e">
+
+```
+0 1 2 3 4 
+```
+Apabila dimulai dari node 0.
 
 ## Shortest Path
 
