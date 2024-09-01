@@ -17,9 +17,10 @@
   - [BFS (*Breadth-First Search*)](#bfs-breadth-first-search)
 - [Shortest Path](#shortest-path)
   - [Dijkstra](#dijkstra)
+    - [Langkah-langkah](#langkah-langkah)
+    - [Contoh](#contoh)
   - [Bellman-Ford](#bellman-ford)
   - [Floyd-Warshall](#floyd-warshall)
-  - [Travelling Salesman Problem](#travelling-salesman-problem)
 
 ## Konsep Graf
 
@@ -526,10 +527,120 @@ Apabila dimulai dari node 0.
 
 ## Shortest Path
 
+*Shortest Path* adalah sebuah permasalahan untuk mencari *path* terdekat (memiliki total *weight* minimal) antara 2 *vertex* dalam satu graf. Terdapat beberapa algoritma untuk menyelesaikan permasalahan tersebut. Di bawah ini adalah tabel yang berisi beberapa algoritma yang digunakan untuk menyelesaikan permasalahan *Single Source Shortest Path* :
+
+| Algoritma       | Kompleksitas Waktu  |
+| ---             | ---                 |
+| BFS             | $O(E + V)$          |
+| Dijkstra        | $O((E + V)\log{V})$ |
+| Bellman-Ford    | $O(VE)$             |
+| Floyd-Warshall  | $O(V^3)$            |
+
+Pada *unweighted graph*, permasalahan *shortest path* dapat dilakukan menggunakan BFS (*Breadth-First Search*) biasa.
+
+Pada *weighted graph*, menggunakan BFS saja tidak akan mendapatkan hasil yang optimal, sehingga perlu menggunakan algoritma seperti Dijkstra, Bellman-Ford, dan Floyd-Warshall.
+
 ### Dijkstra
+
+![image](images/dijkstra_contoh.png)
+
+Perhatikan gambar di atas, kita akan mencoba mencari *shortest path* dari *vertex* 2 ke 3.
+
+Jika menggunakan BFS biasa maka solusinya adalah 7, karena nilai tersebut adalah jarak terdekat yang didapatkan dari 2 ke 3. Sedangkan, total *weight* minimum yang bisa didapatkan adalah 5, yaitu dengan *path* 2 &rarr; 1 &rarr; 3.
+
+Ide dari Dijkstra adalah kita melakukan "BFS", tetapi selalu proses yang total *weight*-nya terkecil, bukan yang "terdekat". Karena bisa jadi pada langkah-langkah selanjutnya dari BFS, kita bisa mendapatkan yang total *weight*-nya lebih kecil.
+
+Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunakan *priority queue*. Dengan begitu, setiap kali kita push, maka yang berada paling atas adalah yang *weight*-nya paling kecil.
+
+#### Langkah-langkah
+
+1. Set semua jarak dengan infinity (dapat digantikan dengan nilai yang sangat besar atau nilai yang tidak akan terpakai) kecuali jarak yang dari source yang akan di-set 0.
+2. Push vertex source ke *min-priority queue* dengan format (distance, vertex), supaya isi *priority queue* diurutkan dari kecil ke besar berdasarkan distance kemudian vertex.
+3. Pop vertex dengan distance yang paling minimum dari *priority queue*.
+4. Update distance dari vertex yang terhubung ke vertex yang telah di-pop (vertex dari hasil langkah ke-3) dengan syarat "distance vertex saat ini + edge weight < next vertex distance", lalu push vertex tersebut.
+5. Apabila hasil setelah pop vertex tersebut sudah *visited*, maka lakukan *continue*.
+6. Lakukan langkah ke-3 sampai ke-5 hingga *priority queue* kosong.
+
+#### Contoh
+
+**Awal :**
+
+<table align="center">
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/06841df7-a9b1-4bdd-91d7-7d839f6403cd" alt="15">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/7a6fb8c4-07aa-4814-83ef-e5d355357a31" alt="14">
+    </td>
+  </tr>
+</table>
+
+**Proses 1 :**
+
+<table align="center">
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/ffac6f73-e296-4ea8-a47c-61d6826aa854" alt="17">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/7ecea65b-e6b5-41db-ad2d-f2ed2d910206" alt="16">
+    </td>
+  </tr>
+</table>
+
+**Proses 2 :**
+
+<table align="center">
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/740000e6-4b36-4d46-b3a3-eafceba7d40d" alt="19">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/d33e070c-37a6-4418-9956-9f37cb953edc" alt="18">
+    </td>
+  </tr>
+</table>
+
+**Proses 3 :**
+
+<table align="center">
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/78b90020-27be-4650-9ae8-7b578034986f" alt="21">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/9a50b8d5-1546-4b96-8c84-2e479d1dff33" alt="20">
+    </td>
+  </tr>
+</table>
+
+**Proses 4 :**
+
+<table align="center">
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/0a77f092-72ae-4ab5-b9b7-8f528dd9181a" alt="23">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/5de6d1ba-852e-4e19-83f2-040da23a1122" alt="22">
+    </td>
+  </tr>
+</table>
+
+**Hasil :**
+
+<table align="center">
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/83235a0c-6451-4ee7-9193-f5ec9481fb09" alt="25">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/b24fbd06-c3a0-473a-bb67-5a586b517835" alt="24">
+    </td>
+  </tr>
+</table>
 
 ### Bellman-Ford
 
 ### Floyd-Warshall
-
-### Travelling Salesman Problem
