@@ -17,10 +17,20 @@
   - [BFS (*Breadth-First Search*)](#bfs-breadth-first-search)
 - [Shortest Path](#shortest-path)
   - [Dijkstra](#dijkstra)
+    - [Penjelasan](#penjelasan)
     - [Langkah-langkah](#langkah-langkah)
     - [Contoh](#contoh)
+    - [Implementasi](#implementasi)
   - [Bellman-Ford](#bellman-ford)
+    - [Penjelasan](#penjelasan-1)
+    - [Langkah-langkah](#langkah-langkah-1)
+    - [Contoh](#contoh-1)
+    - [Implementasi](#implementasi-1)
   - [Floyd-Warshall](#floyd-warshall)
+    - [Penjelasan](#penjelasan-2)
+    - [Langkah-langkah](#langkah-langkah-2)
+    - [Contoh](#contoh-2)
+    - [Implementasi](#implementasi-2)
 
 ## Konsep Graf
 
@@ -542,11 +552,13 @@ Pada *weighted graph*, menggunakan BFS saja tidak akan mendapatkan hasil yang op
 
 ### Dijkstra
 
-![image](images/dijkstra_contoh.png)
+#### Penjelasan
 
-Perhatikan gambar di atas, kita akan mencoba mencari *shortest path* dari *vertex* 2 ke 3.
+![dijkstra_contoh](https://github.com/user-attachments/assets/aae932ce-9e22-43b6-81fb-c9ba4e09d21f)
 
-Jika menggunakan BFS biasa maka solusinya adalah 7, karena nilai tersebut adalah jarak terdekat yang didapatkan dari 2 ke 3. Sedangkan, total *weight* minimum yang bisa didapatkan adalah 5, yaitu dengan *path* 2 &rarr; 1 &rarr; 3.
+Perhatikan gambar di atas, kita akan mencoba mencari *shortest path* dari *vertex* **2** ke **3**.
+
+Jika menggunakan BFS biasa maka solusinya adalah 7, karena nilai tersebut adalah jarak terdekat yang didapatkan dari **2** ke **3**. Sedangkan, total *weight* minimum yang bisa didapatkan adalah 5, yaitu dengan *path* **2** &rarr; **1** &rarr; **3**.
 
 Ide dari Dijkstra adalah kita melakukan "BFS", tetapi selalu proses yang total *weight*-nya terkecil, bukan yang "terdekat". Karena bisa jadi pada langkah-langkah selanjutnya dari BFS, kita bisa mendapatkan yang total *weight*-nya lebih kecil.
 
@@ -554,7 +566,7 @@ Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunaka
 
 #### Langkah-langkah
 
-1. Set semua jarak dengan infinity (dapat digantikan dengan nilai yang sangat besar atau nilai yang tidak akan terpakai) kecuali jarak yang dari source yang akan di-set 0.
+1. Set jarak pada *source* menjadi 0, serta jarak pada semua *vertex* lainnya menjadi infinity (dapat digantikan dengan nilai yang sangat besar atau nilai yang tidak akan terpakai).
 2. Push vertex source ke *min-priority queue* dengan format (distance, vertex), supaya isi *priority queue* diurutkan dari kecil ke besar berdasarkan distance kemudian vertex.
 3. Pop vertex dengan distance yang paling minimum dari *priority queue*.
 4. Update distance dari vertex yang terhubung ke vertex yang telah di-pop (vertex dari hasil langkah ke-3) dengan syarat "distance vertex saat ini + edge weight < next vertex distance", lalu push vertex tersebut.
@@ -563,7 +575,7 @@ Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunaka
 
 #### Contoh
 
-**Awal :**
+**Iterasi 0 :**
 
 <table align="center">
   <tr>
@@ -576,7 +588,7 @@ Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunaka
   </tr>
 </table>
 
-**Proses 1 :**
+**Iterasi 1 :**
 
 <table align="center">
   <tr>
@@ -589,7 +601,7 @@ Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunaka
   </tr>
 </table>
 
-**Proses 2 :**
+**Iterasi 2 :**
 
 <table align="center">
   <tr>
@@ -602,7 +614,7 @@ Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunaka
   </tr>
 </table>
 
-**Proses 3 :**
+**Iterasi 3 :**
 
 <table align="center">
   <tr>
@@ -615,7 +627,7 @@ Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunaka
   </tr>
 </table>
 
-**Proses 4 :**
+**Iterasi 4 :**
 
 <table align="center">
   <tr>
@@ -641,6 +653,42 @@ Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunaka
   </tr>
 </table>
 
+#### Implementasi
+
 ### Bellman-Ford
 
+#### Penjelasan
+
+Bellman-Ford digunakan untuk mencari *shortest path* dari *single source vertex* ke semua *vertex* lainnya pada *weighted graph*. Tidak seperti Dijkstra, Bellman-Ford bisa digunakan untuk graf yang memiliki edge dengan *weight* negatif.
+
+Alasan mengapa Dijkstra tidak bisa meng-*handle* edge negatif adalah karena Dijkstra menggunakan konsep ***greedy***, tidak seperti Bellman-Ford. Mari kita lihat contoh di bawah ini :
+
+![bellman_ford_contoh_1](https://github.com/user-attachments/assets/dff68e5c-79e1-4ef7-a550-80210dae7945)
+
+Jika menggunakan Dijsktra, maka akan didapatkan *shortest distance* dari **S** ke **A** adalah 3 pada iterasi pertama, karena *vertex* **A** sudah *visited* dan tidak perlu diupdate. Sedangkan, *shortest distance* dari **S** ke **A** seharusnya bernilai 2, yaitu didapatkan dari path **S** &rarr; **B** &rarr; **A**.
+
+Mari kita lihat contoh lain untuk memahami teori dari Bellman-Ford :
+
+![bellman_ford_contoh_2](https://github.com/user-attachments/assets/e3020b69-c3e7-4814-bcb8-543a76c1821d)
+
+Banyaknya *vertex* pada graf di atas adalah 5. Untuk mendapatkan *shortest path* dari **S** ke **D**, maka kita membutuhkan 4 *edge*. Apabila kita mendapatkan lebih dari 4 *edge*, artinya terdapat *cycle* dalam *path* kita, sehingga tidak bisa disebut *shortest path*. Berdasarkan observasi tersebut, Bellman-Ford mengatakan bahwa pada sebuah graf dengan **V** *vertex*, terdapat paling banyak **V-1** edge pada sebuah *shortest path*.
+
+#### Langkah-langkah
+
+1. Set jarak pada *source* menjadi 0, serta jarak pada semua *vertex* lainnya menjadi infinity (dapat digantikan dengan nilai yang sangat besar atau nilai yang tidak akan terpakai).
+2. Telusuri semua *vertex* beserta setiap *edge*-nya, kemudian update *distance* dari setiap *vertex* yang terhubung.
+3. Lakukan langkah ke-2 hingga **V-1** kali, atau ketika tidak ada *distance* yang terupdate pada suatu iterasi.
+
+#### Contoh
+
+#### Implementasi
+
 ### Floyd-Warshall
+
+#### Penjelasan
+
+#### Langkah-langkah
+
+#### Contoh
+
+#### Implementasi
