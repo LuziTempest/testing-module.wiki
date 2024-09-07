@@ -753,8 +753,7 @@ void floyd_warshall(vector<vector<int>> &dist) {
     for(int k = 0; k < V; ++k) { // perantara
         for(int i = 0; i < V; ++i) { // source
             for(int j = 0; j < V; ++j) { // tujuan
-                if(dist[i][k] != INF && dist[k][j] != INF &&
-                   dist[i][k] + dist[k][j] < dist[i][j])
+                if(dist[i][k] != INF && dist[k][j] != INF && dist[i][k] + dist[k][j] < dist[i][j])
                     dist[i][j] = dist[i][k] + dist[k][j];
             }
         }
