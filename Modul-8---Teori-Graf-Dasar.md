@@ -24,12 +24,9 @@
   - [Bellman-Ford](#bellman-ford)
     - [Penjelasan](#penjelasan-1)
     - [Langkah-langkah](#langkah-langkah-1)
-    - [Contoh](#contoh-1)
     - [Implementasi](#implementasi-1)
   - [Floyd-Warshall](#floyd-warshall)
     - [Penjelasan](#penjelasan-2)
-    - [Langkah-langkah](#langkah-langkah-2)
-    - [Contoh](#contoh-2)
     - [Implementasi](#implementasi-2)
 
 ## Konsep Graf
@@ -655,6 +652,39 @@ Jika pada BFS kita menggunakan *queue*, maka pada kasus ini kita akan menggunaka
 
 #### Implementasi
 
+```cpp
+void dijkstra(vector<int> &dist, int source) {
+    vector<bool> visited(V, false); // V: banyak vertex
+    priority_queue<pair<int,int>,
+                   vector<pair<int,int>>,
+                   greater<pair<int,int>>> pq;
+    
+    fill(dist.begin(), dist.end(), INF); // set semua nilai distance menjadi infinite
+
+    pq.push(make_pair(0, source));
+    dist[source] = 0;
+
+    while(!pq.empty()) {
+        auto temp = pq.top();
+        pq.pop();
+
+        if(visited[temp.second])
+            continue;
+        visited[temp.second] = true;
+
+        for(auto neighbor: adj_list[temp.second]) {
+            int next_vertex = neighbor.second;
+            int weight = neighbor.first;
+
+            if(temp.first + weight < dist[next_vertex]) {
+                dist[next_vertex] = temp.first + weight;
+                pq.push(make_pair(dist[next_vertex], next_vertex));
+            }
+        }
+    }
+}
+```
+
 ### Bellman-Ford
 
 #### Penjelasan
@@ -676,19 +706,58 @@ Banyaknya *vertex* pada graf di atas adalah 5. Untuk mendapatkan *shortest path*
 #### Langkah-langkah
 
 1. Set jarak pada *source* menjadi 0, serta jarak pada semua *vertex* lainnya menjadi infinity (dapat digantikan dengan nilai yang sangat besar atau nilai yang tidak akan terpakai).
-2. Telusuri semua *vertex* beserta setiap *edge*-nya, kemudian update *distance* dari setiap *vertex* yang terhubung.
+2. Telusuri semua *edge*, kemudian update *distance* dari setiap *vertex* yang terhubung.
 3. Lakukan langkah ke-2 hingga **V-1** kali, atau ketika tidak ada *distance* yang terupdate pada suatu iterasi.
 
-#### Contoh
-
 #### Implementasi
+
+```cpp
+void bellman_ford(vector<int> &dist, int source) {
+    fill(dist.begin(), dist.end(), INF);
+    dist[source] = 0;
+
+    for(int i = 1; i < V; ++i) { // loop sebanyak V-1 kali
+        bool updated = false;
+
+        for(int j = 0; j < E; ++j) {
+            int u = edge_list[j].first.first;
+            int v = edge_list[j].first.second;
+            int weight = edge_list[j].second;
+
+            if(dist[u] != INF && dist[u] + weight < dist[v]) {
+                dist[v] = dist[u] + weight;
+                updated = true;
+            }
+        }
+        if(!updated) break;
+    }
+}
+```
 
 ### Floyd-Warshall
 
 #### Penjelasan
 
-#### Langkah-langkah
+Floyd-Warshall berfungsi untuk menghitung *shortest path* untuk **semua** pasangan vertex pada suatu graf, kemudian hasilnya disimpan pada suatu matrix.
 
-#### Contoh
+Ide dari algoritma ini adalah kita mencoba semua vertex sebagai perantara untuk menghitung *shortest path* antar 2 vertex.
+
+Kompleksitas waktu dari Floyd-Warshall adalah $O(V^3)$, sehingga tidak bisa digunakan pada soal-soal dengan batasan besar. Namun, pada soal-soal batasan kecil (misal : $V \leq 500$), algoritma ini bisa berguna karena implementasinya yang simpel.
 
 #### Implementasi
+
+```cpp
+void floyd_warshall(vector<vector<int>> &dist) {
+    dist = adj_matrix; // salin isi adjacency matrix ke matrix hasil, pastikan bahwa nilai default adjacency matrix adalah INF
+
+    for(int k = 0; k < V; ++k) { // perantara
+        for(int i = 0; i < V; ++i) { // source
+            for(int j = 0; j < V; ++j) { // tujuan
+                if(dist[i][k] != INF && dist[k][j] != INF &&
+                   dist[i][k] + dist[k][j] < dist[i][j])
+                    dist[i][j] = dist[i][k] + dist[k][j];
+            }
+        }
+    }
+}
+```
