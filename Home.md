@@ -6,7 +6,7 @@ Modul ini disusun oleh Tim Scientific Committee Schematics National Programming 
 
 ### [Modul 1 - IO, Variable & Tipe Data](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-1-%E2%80%90-IO,-Variable-&-Tipe-Data)
 * Variabel
-* Konstanta dan Literal
+* Konstanta dan Literalcc
 * Tipe Data Dasar
 
 ### [Modul 2 - Operator](https://github.com/schematics-npc-2024/modul-road-to-npc-2024/wiki/Modul-2-%E2%80%90-Operator)
